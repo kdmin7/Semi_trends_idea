@@ -77,6 +77,24 @@ def get_resend_api_key():
     return None
 
 DEFAULT_MAX_ITEMS = 30
+DEFAULT_ANALYST_SYNC_JSON = BASE_DIR.parent.parent / "Insight_Analyst_Agent" / "data" / "sync_reports" / "latest_sync.json"
+
+
+def load_analyst_sync_briefing():
+    """Insight Analyst Agent의 최신 후속 과제 검증 브리핑을 로드한다 (없으면 None)."""
+    custom_dir = get_env_value("ANALYST_AGENT_DIR")
+    sync_path = (
+        pathlib.Path(custom_dir) / "data" / "sync_reports" / "latest_sync.json"
+        if custom_dir
+        else DEFAULT_ANALYST_SYNC_JSON
+    )
+    if not sync_path.is_file():
+        return None
+    try:
+        data = json.loads(sync_path.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else None
+    except Exception:
+        return None
 
 
 def safe_url(url):
@@ -103,6 +121,19 @@ def build_email_contents(pending_items, subject_prefix, remaining=0):
 
     if remaining:
         text_lines.append(f"※ 이번 메일에 담지 못한 {remaining}건은 다음 발송에 이어서 보냅니다.")
+
+    briefing = load_analyst_sync_briefing()
+    if briefing:
+        highlights = briefing.get("followup_highlights") or []
+        total_res = briefing.get("followups_total_resolved", 0)
+        newly_res = briefing.get("followups_newly_resolved", 0)
+        if highlights or newly_res:
+            text_lines.append("\n=== Insight Analyst 과거 전망 vs 최신 실측 검증 ===")
+            text_lines.append(f"(누적 검증 연결 {total_res}건 / 이번 동기화 +{newly_res}건)")
+            for h in highlights[:3]:
+                text_lines.append(f"- 과거 과제 ({h.get('source_date', '')}): {h.get('question_text', '')}")
+                text_lines.append(f"  -> 후속 근거: {h.get('resolution_note', '')}")
+
     plain_text = "\n".join(text_lines)
 
     # HTML version
@@ -139,6 +170,39 @@ def build_email_contents(pending_items, subject_prefix, remaining=0):
         if remaining else ""
     )
 
+    briefing_html = ""
+    if briefing:
+        highlights = briefing.get("followup_highlights") or []
+        total_res = briefing.get("followups_total_resolved", 0)
+        newly_res = briefing.get("followups_newly_resolved", 0)
+        if highlights:
+            rows_html = ""
+            for h in highlights[:3]:
+                s_date = html.escape(str(h.get("source_date", "")))
+                q_txt = html.escape(str(h.get("question_text", "")))
+                r_note = html.escape(str(h.get("resolution_note", "")))
+                rows_html += f"""
+                <div style="border-left: 3px solid #059669; padding: 8px 12px; margin-bottom: 10px; background: #f8fafc; border-radius: 0 6px 6px 0;">
+                  <div style="font-size: 12px; font-weight: 700; color: #0f172a; margin-bottom: 4px;">
+                    과거 과제 [{s_date}]: {q_txt}
+                  </div>
+                  <div style="font-size: 12.5px; color: #334155; line-height: 1.5;">
+                    <strong style="color: #059669;">후속 검증:</strong> {r_note}
+                  </div>
+                </div>
+                """
+            briefing_html = f"""
+            <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px 20px; margin-top: 16px;">
+              <div style="font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 4px;">
+                🔍 Insight Analyst 시계열 후속 검증 하이라이트
+              </div>
+              <div style="font-size: 12px; color: #64748b; margin-bottom: 12px;">
+                누적 검증 연결 {total_res}건 (이번 동기화 +{newly_res}건)
+              </div>
+              {rows_html}
+            </div>
+            """
+
     html_content = f"""
     <!DOCTYPE html>
     <html>
@@ -152,6 +216,7 @@ def build_email_contents(pending_items, subject_prefix, remaining=0):
         <div style="background: #f1f5f9; padding: 20px; border-radius: 0 0 10px 10px;">
           {items_html}
           {remaining_html}
+          {briefing_html}
         </div>
         <div style="text-align: center; margin-top: 20px; font-size: 12px; color: #94a3b8;">
           URL Monitor 자동 알림 시스템 · 본 메일은 원문 요약 규칙에 따라 생성되었습니다.

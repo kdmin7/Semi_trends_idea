@@ -16,6 +16,7 @@ SemiAnalysis 신규 아티클 실시간 모니터링 & 자동화 파이프라인
 """
 
 import sys
+import os
 import re
 import json
 import time
@@ -42,6 +43,7 @@ PENDING_FILE = BASE_DIR / "docs" / "pending.json"
 
 RAW_DIR = BASE_DIR / "output" / "semianalysis"
 SUMMARY_DIR = RAW_DIR / "summary"
+DEFAULT_ANALYST_AGENT_DIR = BASE_DIR.parent.parent / "Insight_Analyst_Agent"
 
 def load_env():
     env = {}
@@ -238,8 +240,48 @@ def sync_to_google_drive(raw_path: pathlib.Path, summary_path: pathlib.Path, yea
     except Exception as e:
         print(f"    [!] Google Drive sync error: {e}", file=sys.stderr)
 
+def trigger_analyst_agent_sync():
+    """신규 요약본이 docs/summaries 에 반영된 직후 Insight Analyst Agent 원장·위키·대시보드 증분 갱신."""
+    env_cfg = load_env()
+    custom_dir = os.environ.get("ANALYST_AGENT_DIR") or env_cfg.get("ANALYST_AGENT_DIR")
+    agent_dir = pathlib.Path(custom_dir) if custom_dir else DEFAULT_ANALYST_AGENT_DIR
+    cli_path = agent_dir / "cli.py"
+    if not cli_path.is_file():
+        print(f"    [-] Insight Analyst Agent 경로 없음 (건너뜀): {cli_path}")
+        return
+
+    cmd = [sys.executable, str(cli_path), "sync", "--update-wiki"]
+    if (os.environ.get("ANALYST_LLM_WIKI") or env_cfg.get("ANALYST_LLM_WIKI")) == "1":
+        cmd.append("--llm-wiki")
+
+    child_env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1")
+    print(f"    [*] Insight Analyst Agent 원장·위키·대시보드 자동 동기화 중 ({agent_dir})...")
+    try:
+        res = subprocess.run(
+            cmd,
+            cwd=str(agent_dir),
+            env=child_env,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=180,
+        )
+        if res.returncode == 0:
+            for line in res.stdout.splitlines():
+                if line.strip():
+                    print(f"        {line}")
+        else:
+            print(
+                f"    [!] Insight Analyst Agent 동기화 경고 (exit={res.returncode}): {res.stderr.strip()}",
+                file=sys.stderr,
+            )
+    except Exception as e:
+        print(f"    [!] Insight Analyst Agent 연동 오류: {e}", file=sys.stderr)
+
+
 def trigger_catalog_rebuild():
-    """웹 대시보드 색인 카탈로그(docs/index.json) 및 index.html용 data.js 자동 갱신"""
+    """웹 대시보드 색인 카탈로그(docs/index.json), index.html 및 Insight Analyst Agent 원장 자동 갱신"""
     try:
         if str(BASE_DIR) not in sys.path:
             sys.path.insert(0, str(BASE_DIR))
@@ -252,6 +294,9 @@ def trigger_catalog_rebuild():
         if build_site_script.exists():
             subprocess.run([sys.executable, str(build_site_script)], cwd=str(BASE_DIR), check=True)
             print("    [*] index.html 및 assets/data.js 동기화 완료.")
+
+        # Insight Analyst Agent (SQLite 원장 + 후속 과제 검증 + Wiki + 대시보드) 연쇄 갱신
+        trigger_analyst_agent_sync()
     except Exception as e:
         print(f"    [!] Catalog/Site rebuild error: {e}", file=sys.stderr)
 
@@ -417,6 +462,11 @@ def process_urls(urls, firecrawl_key, gemini_client, system_prompt, history):
         print(f"[★] 파이프라인 전체 완료! {done}건이 웹 게시판 및 Google Drive에 반영되었습니다.")
 
 def main():
+    args = sys.argv[1:]
+    if "--sync-analyst" in args:
+        trigger_analyst_agent_sync()
+        return
+
     env = load_env()
     firecrawl_key = env.get("FIRECRAWL_API_KEY")
     gemini_key = env.get("GEMINI_API_KEY")
@@ -428,8 +478,6 @@ def main():
     system_prompt = summary_prompt.load_system_prompt(PROMPT_FILE)
     gemini_client = genai.Client(api_key=gemini_key, http_options=types.HttpOptions(timeout=90000))
     history = load_history()
-
-    args = sys.argv[1:]
 
     # 옵션 1: 최신 아티클 자동 크롤링 모니터링 (--check-latest)
     if not args or "--check-latest" in args:
