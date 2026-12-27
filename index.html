@@ -112,6 +112,32 @@
     .hbtn.solid { background: var(--accent); border-color: var(--accent); color: #fff; }
     .hbtn.solid:hover { opacity: .9; color: #fff; }
 
+    /* 상단 메인 탭 스위처 (분석리포트 | 대시보드) */
+    .main-tabs {
+      display: inline-flex; align-items: center; gap: 3px; padding: 3px;
+      background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+      margin-left: 6px;
+    }
+    .main-tab {
+      border: 0; background: transparent; color: var(--muted); cursor: pointer;
+      padding: 5px 13px; border-radius: 7px; font-size: 13.5px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+      transition: all .15s ease;
+    }
+    .main-tab:hover { color: var(--text); }
+    .main-tab.on {
+      background: var(--panel); color: var(--accent);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, .08);
+    }
+    html.dark .main-tab.on { box-shadow: 0 1px 4px rgba(0, 0, 0, .4); }
+    .dashboard-pane { flex: 1; min-height: 0; display: flex; background: var(--bg); }
+    .dashboard-pane.hidden { display: none; }
+    .dashboard-frame { width: 100%; height: 100%; border: 0; display: block; background: var(--bg); }
+    .body.hidden { display: none; }
+    .topbar .reader-only.tab-hidden { display: none !important; }
+    .topbar-spacer { margin-left: auto; display: none; }
+    .topbar-spacer.show { display: block; }
+
     .body { flex: 1; min-height: 0; display: grid; grid-template-columns: 240px 640px minmax(0, 1fr); }
     .pane { min-height: 0; overflow-y: auto; }
 
@@ -265,11 +291,16 @@
 <div class="app">
   <header class="topbar">
     <h1>SemiAnalysis 분석리포트</h1>
-    <span class="count" id="count"></span>
-    <button class="reset hidden" id="resetBtn" type="button" onclick="resetAllFilters()">✕ 필터 초기화</button>
-    <input class="search" id="searchInput" type="search" oninput="handleSearch(this.value)" placeholder="제목·요약·키워드 검색  ( / )">
-    <button id="bookmarkFilterBtn" class="hbtn" type="button" onclick="toggleBookmarkOnlyFilter()">★ 북마크 (<span id="bookmarkCount">0</span>)</button>
-    <button class="hbtn solid" type="button" onclick="exportMarkdownSummary()">MD 내보내기</button>
+    <div class="main-tabs" role="tablist" aria-label="메인 화면 전환">
+      <button id="tabReaderBtn" class="main-tab on" role="tab" aria-selected="true" type="button" onclick="setMainTab('reader')">분석리포트</button>
+      <button id="tabDashboardBtn" class="main-tab" role="tab" aria-selected="false" type="button" onclick="setMainTab('dashboard')">대시보드</button>
+    </div>
+    <span class="count reader-only" id="count"></span>
+    <button class="reset hidden reader-only" id="resetBtn" type="button" onclick="resetAllFilters()">✕ 필터 초기화</button>
+    <input class="search reader-only" id="searchInput" type="search" oninput="handleSearch(this.value)" placeholder="제목·요약·키워드 검색  ( / )">
+    <button id="bookmarkFilterBtn" class="hbtn reader-only" type="button" onclick="toggleBookmarkOnlyFilter()">★ 북마크 (<span id="bookmarkCount">0</span>)</button>
+    <button id="exportMdBtn" class="hbtn solid reader-only" type="button" onclick="exportMarkdownSummary()">MD 내보내기</button>
+    <span id="topbarSpacer" class="topbar-spacer"></span>
     <button id="themeToggleBtn" class="hbtn" type="button" onclick="toggleTheme()" title="라이트/다크 모드 전환"></button>
   </header>
 
@@ -277,7 +308,7 @@
     데이터를 불러오지 못했습니다. <code>assets/data.js</code>가 있는지 확인하고, 없으면 <code>python build_site.py</code>를 실행하세요.
   </div>
 
-  <div class="body">
+  <div class="body" id="readerView">
     <nav class="pane" id="nav"></nav>
     <section class="pane list" id="list"></section>
     <main class="pane detail" id="detailPane">
@@ -386,6 +417,10 @@
       </div>
     </main>
   </div>
+
+  <section id="dashboardView" class="dashboard-pane hidden" aria-label="통합 인텔리전스 대시보드">
+    <iframe id="dashboardFrame" class="dashboard-frame" title="SemiAnalysis 통합 대시보드"></iframe>
+  </section>
 </div>
 
   <!-- 비침습적 토스트 알림 (alert 대체) -->
@@ -394,7 +429,7 @@
     <span id="toastMsg">복사되었습니다.</span>
   </div>
   <!-- 파이프라인 산출 데이터 (scripts/build_data.py → assets/data.js, window.POSTS) -->
-  <script src="assets/data.js?v=20261225_113706"></script>
+  <script src="assets/data.js?v=20261227_150358"></script>
   <script>
     /* 데이터: assets/data.js 의 window.POSTS (scripts/build_data.py 가 생성) */
     const POSTS = Array.isArray(window.POSTS) ? window.POSTS : [];
@@ -670,8 +705,78 @@
       read: new Set(),
       selected: null,
       activeModalArticle: null,   // 우측 상세 패널에 표시 중인 글 (상세 로더·Word·북마크가 참조)
-      theme: 'light'
+      theme: 'light',
+      mainTab: 'reader'
     };
+
+    /* 메인 탭 전환 (분석리포트 | 대시보드) */
+    function syncDashboardTheme() {
+      const frame = document.getElementById('dashboardFrame');
+      if (frame && frame.contentWindow) {
+        try { frame.contentWindow.postMessage({ type: 'sa-theme', theme: state.theme }, '*'); } catch (e) {}
+      }
+    }
+
+    function setMainTab(tab) {
+      const isDash = tab === 'dashboard';
+      state.mainTab = isDash ? 'dashboard' : 'reader';
+      document.getElementById('readerView').classList.toggle('hidden', isDash);
+      document.getElementById('dashboardView').classList.toggle('hidden', !isDash);
+      document.getElementById('tabReaderBtn').classList.toggle('on', !isDash);
+      document.getElementById('tabReaderBtn').setAttribute('aria-selected', !isDash ? 'true' : 'false');
+      document.getElementById('tabDashboardBtn').classList.toggle('on', isDash);
+      document.getElementById('tabDashboardBtn').setAttribute('aria-selected', isDash ? 'true' : 'false');
+      document.querySelectorAll('.topbar .reader-only').forEach(el => el.classList.toggle('tab-hidden', isDash));
+      document.getElementById('topbarSpacer').classList.toggle('show', isDash);
+
+      if (isDash) {
+        const frame = document.getElementById('dashboardFrame');
+        if (frame && !frame.dataset.loaded) {
+          frame.dataset.loaded = '1';
+          frame.onload = () => syncDashboardTheme();
+          frame.src = 'dashboard.html?embed=1';
+        } else {
+          syncDashboardTheme();
+        }
+      }
+    }
+
+    /* 대시보드 탭(iframe) → 메인 리더 탭 연동 수신 */
+    window.addEventListener('message', (e) => {
+      const msg = e.data;
+      if (!msg || typeof msg !== 'object') return;
+      if (msg.type === 'sa-open-reader') {
+        state.sub = null;
+        state.bookmarkedOnly = false;
+        document.getElementById('bookmarkFilterBtn').classList.remove('on');
+        state.cat = (msg.cat && CATEGORIES.some(c => c.id === msg.cat)) ? msg.cat : 'all';
+        state.year = (msg.year && /^\d{4}$/.test(msg.year)) ? msg.year : 'all';
+        state.searchQuery = msg.q ? String(msg.q) : '';
+        document.getElementById('searchInput').value = state.searchQuery;
+        state.visibleCount = PAGE_SIZE;
+
+        if (msg.slug) {
+          const target = DEDUPED_ARTICLES.find(a => a.slug === msg.slug);
+          if (target) {
+            state.cat = 'all';
+            state.year = 'all';
+            state.searchQuery = '';
+            document.getElementById('searchInput').value = '';
+            const filtered = getFilteredArticles();
+            const idx = filtered.findIndex(a => a.slug === target.slug);
+            if (idx >= state.visibleCount) state.visibleCount = idx + PAGE_SIZE;
+            setMainTab('reader');
+            renderAll();
+            selectArticle(target.slug, { scroll: true });
+            return;
+          }
+        }
+        setMainTab('reader');
+        renderAll();
+        const first = getFilteredArticles()[0];
+        if (first) { state.selected = first.slug; renderList(); showArticle(first.slug); }
+      }
+    });
 
     /* 기본 모드는 Light. 사용자가 고른 값만 저장해 다음 방문에도 유지 */
     function initTheme() {
@@ -687,6 +792,7 @@
       document.documentElement.classList.toggle('dark', state.theme === 'dark');
       try { localStorage.setItem('semianalysis_theme', state.theme); } catch (e) { /* 무시 */ }
       updateThemeToggleUI();
+      syncDashboardTheme();
     }
 
     /* 버튼 라벨은 "전환될 모드" */
@@ -1559,8 +1665,9 @@
         if (row) selectArticle(row.dataset.s);
       });
 
-      // 키보드: / 검색, J·K(↑↓) 이동, Enter 원문, Esc 검색어 지우기
+      // 키보드: / 검색, J·K(↑↓) 이동, Enter 원문, Esc 검색어 지우기 (분석리포트 탭에서만)
       window.addEventListener('keydown', (e) => {
+        if (state.mainTab !== 'reader') return;
         if (e.ctrlKey || e.metaKey || e.altKey) return;
         const q = document.getElementById('searchInput');
         if (document.activeElement === q) {
@@ -1586,10 +1693,37 @@
         }
       });
 
+      // URL 쿼리 파라미터 지원 (?tab=dashboard, ?slug=, ?cat=, ?year=, ?q=)
+      const params = new URLSearchParams(window.location.search);
+      const qTab = params.get('tab');
+      const qCat = params.get('cat');
+      const qYear = params.get('year');
+      const qSearch = params.get('q');
+      const qSlug = params.get('slug');
+      if (qCat && CATEGORIES.some(c => c.id === qCat)) state.cat = qCat;
+      if (qYear && /^\d{4}$/.test(qYear)) state.year = qYear;
+      if (qSearch) {
+        state.searchQuery = qSearch;
+        const searchEl = document.getElementById('searchInput');
+        if (searchEl) searchEl.value = qSearch;
+      }
+
       renderAll();
-      // 첫 화면: 최신 글을 상세 패널에 표시 (읽음 처리는 하지 않아 NEW가 유지됨)
-      const first = getFilteredArticles()[0];
-      if (first) { state.selected = first.slug; renderList(); showArticle(first.slug); }
+      // 첫 화면: ?slug= 지정 시 해당 글 우선 표시, 아니면 최신 글 표시 (읽음 처리는 하지 않아 NEW가 유지됨)
+      const targetArticle = (qSlug && DEDUPED_ARTICLES.find(a => a.slug === qSlug)) || getFilteredArticles()[0];
+      if (targetArticle) {
+        const filtered = getFilteredArticles();
+        const idx = filtered.findIndex(a => a.slug === targetArticle.slug);
+        if (idx >= state.visibleCount) state.visibleCount = idx + PAGE_SIZE;
+        state.selected = targetArticle.slug;
+        renderList();
+        showArticle(targetArticle.slug);
+        if (qSlug) {
+          const el = document.querySelector('.row.on');
+          if (el) el.scrollIntoView({ block: 'center' });
+        }
+      }
+      if (qTab === 'dashboard') setMainTab('dashboard');
     });
   </script>
 </body>

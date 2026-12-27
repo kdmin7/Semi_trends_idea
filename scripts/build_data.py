@@ -2,6 +2,8 @@ import glob
 import json
 import os
 import re
+from collections import Counter
+from datetime import datetime
 
 import storage  # 요약 md 위치(Drive + 로컬) 한곳 관리
 
@@ -9,6 +11,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESULTS_PATH = os.path.join(BASE_DIR, "output", "results.json")
 ENRICH_PATH = os.path.join(BASE_DIR, "enrich.json")
 DATA_JS_PATH = os.path.join(BASE_DIR, "assets", "data.js")
+DASHBOARD_META_JS_PATH = os.path.join(BASE_DIR, "assets", "dashboard_meta.js")
 DETAIL_DIR = os.path.join(BASE_DIR, "assets", "summaries")
 
 MAX_POINTS = 5
@@ -269,6 +272,175 @@ def build_data():
         f.write(js_content)
 
     print(f"Successfully generated {DATA_JS_PATH} with {len(results)} records.")
+    build_dashboard_meta(results)
+
+
+def _safe_json_len(rel_path):
+    p = os.path.join(BASE_DIR, rel_path)
+    if not os.path.isfile(p):
+        return 0
+    try:
+        with open(p, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return len(data) if isinstance(data, (list, dict)) else 0
+    except Exception:
+        return 0
+
+
+def _count_files(rel_dir, ext=None, recursive=True):
+    root = os.path.join(BASE_DIR, rel_dir)
+    if not os.path.isdir(root):
+        return 0
+    if not recursive:
+        return sum(
+            1 for f in os.listdir(root)
+            if os.path.isfile(os.path.join(root, f)) and (ext is None or f.endswith(ext))
+        )
+    total = 0
+    for _, _, files in os.walk(root):
+        for f in files:
+            if ext is None or f.endswith(ext):
+                total += 1
+    return total
+
+
+def _parse_last_run():
+    log_path = os.path.join(BASE_DIR, "logs", "startup_run.log")
+    if not os.path.isfile(log_path):
+        return {"timestamp": None, "status": "실행 이력 없음"}
+    try:
+        with open(log_path, "r", encoding="utf-8", errors="replace") as f:
+            lines = f.read().splitlines()[-40:]
+        ts = None
+        for line in reversed(lines):
+            m = re.search(r"\[(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2})\]", line)
+            if m:
+                ts = m.group(1)
+                break
+        joined = "\n".join(lines)
+        if "크롤링 파이프라인 성공 완료" in joined:
+            status = "정상 완료 (최신 상태)" if "새로운 신규 아티클이 없습니다" in joined else "정상 완료 (신규 반영)"
+        elif "ERROR" in joined or "실패" in joined:
+            status = "점검 필요 (최근 로그 오류)"
+        else:
+            status = "실행 기록 확인"
+        return {"timestamp": ts, "status": status}
+    except Exception:
+        return {"timestamp": None, "status": "로그 확인 불가"}
+
+
+def _parse_period_start():
+    cfg_path = os.path.join(BASE_DIR, "config", "config.yaml")
+    if not os.path.isfile(cfg_path):
+        return "2020-01-01"
+    try:
+        with open(cfg_path, "r", encoding="utf-8") as f:
+            m = re.search(r"^\s*start\s*:\s*(\d{4}-\d{2}-\d{2})", f.read(), re.M)
+        return m.group(1) if m else "2020-01-01"
+    except Exception:
+        return "2020-01-01"
+
+
+def build_dashboard_meta(results):
+    """dashboard.html용 실데이터 메타 파일(assets/dashboard_meta.js) 생성. 비밀값·개인정보는 제외한다."""
+    catalog_path = os.path.join(BASE_DIR, "docs", "index.json")
+    tag_counter = Counter()
+    tags_by_slug = {}
+    authors_by_slug = {}
+    read_time_by_slug = {}
+    catalog_count = 0
+
+    if os.path.isfile(catalog_path):
+        try:
+            with open(catalog_path, "r", encoding="utf-8") as f:
+                catalog = json.load(f)
+            catalog_count = len(catalog)
+            for item in catalog:
+                url = item.get("source_url") or ""
+                slug = url.rsplit("/p/", 1)[-1].split("?")[0].strip("/") if "/p/" in url else (item.get("slug") or "")
+                tags = item.get("tags") or []
+                for t in tags:
+                    tag_counter[t] += 1
+                if slug:
+                    if tags and slug not in tags_by_slug:
+                        tags_by_slug[slug] = tags[:6]
+                    if item.get("author") and slug not in authors_by_slug:
+                        authors_by_slug[slug] = item["author"]
+                    rt = (item.get("stats") or {}).get("read_time_min")
+                    if rt and slug not in read_time_by_slug:
+                        read_time_by_slug[slug] = rt
+        except Exception as e:
+            print(f"[!] docs/index.json 읽기 경고: {e}")
+
+    paid_count = sum(1 for r in results if r.get("paywalled"))
+    with_detail_count = sum(1 for r in results if r.get("has_detail"))
+    dates = sorted(str(r.get("published_at", ""))[:10] for r in results if r.get("published_at"))
+
+    folder_specs = [
+        ("output/semianalysis", "원문·요약 파일", "수집한 Substack 원문(.md)과 요약본(.md)", _count_files("output/semianalysis", ".md", False) + _count_files("output/semianalysis/summary", ".md", False), "데이터"),
+        ("docs", "배포 페이지", "GitHub Pages 파일(index.html, dashboard.html), 목록(index.json), 발송 대기(pending.json)", _count_files("docs"), "배포"),
+        ("assets", "화면용 데이터", "대시보드·리더가 불러오는 data.js, dashboard_meta.js, 글별 요약 JS", _count_files("assets"), "데이터"),
+        ("scripts", "실행 스크립트", "수집, 요약, 사이트 빌드, 메일 발송, Drive 동기화 코드", _count_files("scripts", ".py", False), "코드"),
+        ("data", "처리 기록", "이미 가져온 URL 기록(pipeline_history.json)과 메일 발송 기록(sent.json)", _count_files("data"), "기록"),
+        ("config", "설정", "수집 대상·기간·Drive 경로(config.yaml)와 발송 설정", _count_files("config"), "설정"),
+        ("notes", "사용 문서", "요약·수집·대시보드 운영 메모", _count_files("notes"), "문서"),
+        (".agents", "규칙·스킬", "세션 시작 훅, 규칙 파일, 요약·발송 스킬", _count_files(".agents"), "규칙"),
+    ]
+    folders = [
+        {"path": p, "title": title, "desc": desc, "count": cnt, "badge": badge}
+        for p, title, desc, cnt, badge in folder_specs
+        if os.path.exists(os.path.join(BASE_DIR, p))
+    ]
+
+    script_specs = [
+        ("scripts/url_monitor_pipeline.py", "수집·요약", "새 글 탐색 → 본문 수집 → 요약 → 로컬·Drive 저장 → 사이트 갱신"),
+        ("build_site.py", "사이트 빌드", "data.js·dashboard_meta.js 재생성, 캐시 번호 갱신, docs/ 복사"),
+        ("scripts/build_catalog.py", "목록 생성", "요약본에서 태그·저자·읽기 시간을 뽑아 docs/index.json 생성"),
+        ("scripts/send_email.py", "메일 발송", "pending.json의 미발송 글을 Resend 메일로 전송"),
+        ("scripts/storage.py", "저장 경로", "Google Drive와 로컬 output/semianalysis 경로 규칙 관리"),
+        ("scripts/sync_to_gdrive.py", "Drive 동기화", "로컬과 Google Drive 중 한쪽에만 있는 원문·요약본을 맞춰 복사"),
+        ("scripts/check_mcp_health.py", "설정·보안 점검", "MCP 설정, API 키 환경변수, Git 키 유출 여부 확인"),
+        ("scripts/run_on_startup.py", "부팅 시 실행", "로그온 뒤 4시간 간격으로 수집 → 메일 발송 → Git 푸시 실행 (테스트용 실행 주의)"),
+    ]
+    active_scripts = [
+        {"path": p, "role": role, "desc": desc}
+        for p, role, desc in script_specs
+        if os.path.isfile(os.path.join(BASE_DIR, p))
+    ]
+
+    meta = {
+        "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
+        "source_name": "SemiAnalysis",
+        "source_url": "https://newsletter.semianalysis.com",
+        "period_start": _parse_period_start(),
+        "latest_published": dates[-1] if dates else None,
+        "earliest_published": dates[0] if dates else None,
+        "last_run": _parse_last_run(),
+        "stats": {
+            "posts": len(results),
+            "with_detail": with_detail_count,
+            "paid": paid_count,
+            "free": len(results) - paid_count,
+            "raw_md": _count_files("output/semianalysis", ".md", False),
+            "summary_md": _count_files("output/semianalysis/summary", ".md", False),
+            "catalog": catalog_count,
+            "history": _safe_json_len(os.path.join("data", "pipeline_history.json")),
+            "sent": _safe_json_len(os.path.join("data", "state", "sent.json")),
+            "pending": _safe_json_len(os.path.join("docs", "pending.json")),
+            "drive_connected": storage.drive_dir() is not None,
+        },
+        "top_tags": [[t, c] for t, c in tag_counter.most_common(24)],
+        "tags_by_slug": tags_by_slug,
+        "authors_by_slug": authors_by_slug,
+        "read_time_by_slug": read_time_by_slug,
+        "folders": folders,
+        "active_scripts": active_scripts,
+    }
+
+    meta_json = json.dumps(meta, ensure_ascii=False, indent=2)
+    with open(DASHBOARD_META_JS_PATH, "w", encoding="utf-8") as f:
+        f.write(f"/* Auto-generated by scripts/build_data.py — live workspace metadata */\nwindow.DASHBOARD_META = {meta_json};\n")
+    print(f"Successfully generated {DASHBOARD_META_JS_PATH}.")
 
 if __name__ == "__main__":
     build_data()

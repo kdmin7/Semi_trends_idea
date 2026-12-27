@@ -1,0 +1,2192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SemiAnalysis 대시보드</title>
+
+  <!-- Pretendard Variable (index.html과 동일 타이포그래피) -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@1.52.0"></script>
+
+  <!-- FOUC 방지 + 임베드(index.html 탭) 감지 -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('semianalysis_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+      try {
+        if (window.self !== window.top || new URLSearchParams(window.location.search).get('embed') === '1') {
+          document.documentElement.classList.add('embedded');
+        }
+      } catch (e) {
+        document.documentElement.classList.add('embedded');
+      }
+    })();
+  </script>
+
+  <style>
+    /* ==========================================================================
+       index.html(분석리포트)과 100% 동일한 디자인 토큰
+       ========================================================================== */
+    :root {
+      /* index.html 코어 토큰 */
+      --bg: #f8fafc;
+      --panel: #ffffff;
+      --line: #e2e8f0;
+      --hover: #f1f5f9;
+      --sel: #ecfdf5;
+      --text: #0f172a;
+      --sub: #334155;
+      --muted: #64748b;
+      --accent: #059669;
+      --accent-bg: #d1fae5;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --glow-a: rgba(5, 150, 105, .12);
+      --glow-b: rgba(5, 150, 105, .35);
+
+      /* 컴포넌트 매핑 토큰 */
+      --bg-subtle: var(--hover);
+      --surface: var(--panel);
+      --surface-hover: var(--hover);
+      --border: var(--line);
+      --border-strong: #cbd5e1;
+      --text-2: var(--sub);
+      --accent-hover: #047857;
+      --accent-soft: var(--accent-bg);
+      --accent-border: rgba(5, 150, 105, 0.35);
+      --warn-soft: var(--warn-bg);
+      --warn-border: rgba(180, 83, 9, 0.28);
+      --callout-bg: #f0fdf4;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.16);
+      --header-bg: rgba(255, 255, 255, 0.9);
+      --c-pack: #059669;
+      --c-acc: #4f46e5;
+      --c-dc: #0284c7;
+      --c-geo: #b45309;
+      --c-llm: #7c3aed;
+      --c-etc: #64748b;
+    }
+
+    html.dark {
+      /* index.html 다크 코어 토큰 */
+      --bg: #0b1120;
+      --panel: #111827;
+      --line: #1f2937;
+      --hover: #172033;
+      --sel: #0f2a24;
+      --text: #f1f5f9;
+      --sub: #cbd5e1;
+      --muted: #94a3b8;
+      --accent: #34d399;
+      --accent-bg: #064e3b;
+      --warn: #fbbf24;
+      --warn-bg: #3a2a08;
+      --glow-a: rgba(52, 211, 153, .14);
+      --glow-b: rgba(52, 211, 153, .45);
+
+      /* 컴포넌트 매핑 토큰 */
+      --bg-subtle: var(--hover);
+      --surface: var(--panel);
+      --surface-hover: var(--hover);
+      --border: var(--line);
+      --border-strong: #374151;
+      --text-2: var(--sub);
+      --accent-hover: #10b981;
+      --accent-soft: var(--accent-bg);
+      --accent-border: rgba(52, 211, 153, 0.35);
+      --warn-soft: var(--warn-bg);
+      --warn-border: rgba(251, 191, 36, 0.32);
+      --callout-bg: rgba(6, 78, 59, 0.22);
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.38);
+      --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.65);
+      --header-bg: rgba(17, 24, 39, 0.9);
+      --c-pack: #34d399;
+      --c-acc: #818cf8;
+      --c-dc: #38bdf8;
+      --c-geo: #fbbf24;
+      --c-llm: #a78bfa;
+      --c-etc: #94a3b8;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      letter-spacing: -0.02em !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Pretendard Variable', 'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono {
+      font-family: 'Pretendard Variable', 'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+    }
+
+    /* index.html과 동일한 커스텀 스크롤바 */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    html.dark ::-webkit-scrollbar-thumb { background: #374151; }
+
+    /* ==========================================================================
+       Sticky Command Bar (Header)
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 60px;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1380px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.28);
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 12px;
+      padding: 4px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 7px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--text);
+      background: var(--surface);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .top-actions {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-subtle);
+    }
+
+    .btn-primary {
+      background: var(--text);
+      border-color: var(--text);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+      background: var(--text);
+      border-color: var(--text);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    /* ==========================================================================
+       Main Container & Section Rhythm
+       ========================================================================== */
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 28px 24px 96px;
+    }
+
+    .hero-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin: 0 0 6px;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .section {
+      margin-top: 32px;
+      scroll-margin-top: 76px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 2px 0 0;
+    }
+
+    /* ==========================================================================
+       Bento Cards & Grids
+       ========================================================================== */
+    .bento-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-xs);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .bento-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-12 {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .col-7 { grid-column: span 7; }
+    .col-5 { grid-column: span 5; }
+    .col-12 { grid-column: span 12; }
+
+    /* KPI Card */
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .kpi-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .kpi-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      display: grid;
+      place-items: center;
+    }
+
+    .kpi-value {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+
+    .kpi-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kpi-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .kpi-badge.warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    /* Card Header */
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .card-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 3px 0 0;
+    }
+
+    .pill-hint {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       Yearly Bar Chart (Custom Clean SVG)
+       ========================================================================== */
+    .chart-wrap {
+      width: 100%;
+      padding-top: 4px;
+    }
+
+    .year-bars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+      gap: 10px;
+      align-items: end;
+      height: 215px;
+      padding: 26px 6px 4px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .year-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      cursor: pointer;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      group: true;
+    }
+
+    .year-count {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-2);
+      margin-bottom: 6px;
+      transition: color 0.15s ease, transform 0.15s ease;
+    }
+
+    .year-bar-track {
+      width: 100%;
+      max-width: 56px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .year-bar {
+      width: 100%;
+      border-radius: 8px 8px 3px 3px;
+      background: linear-gradient(180deg, #10b981 0%, rgba(16, 185, 129, 0.55) 100%);
+      border: 1px solid rgba(5, 150, 105, 0.25);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      min-height: 6px;
+    }
+
+    .year-col:hover .year-bar {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+    }
+
+    .year-col.dimmed .year-bar {
+      opacity: 0.28;
+    }
+
+    .year-col.active .year-bar {
+      background: linear-gradient(180deg, #059669 0%, #10b981 100%);
+      box-shadow: 0 6px 18px rgba(5, 150, 105, 0.3);
+    }
+
+    .year-col.active .year-count {
+      color: var(--accent);
+      transform: scale(1.06);
+    }
+
+    .year-labels {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+      gap: 10px;
+      padding: 10px 6px 0;
+    }
+
+    .year-lbl {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .year-lbl.active { color: var(--accent); }
+
+    /* ==========================================================================
+       Category Breakdown
+       ========================================================================== */
+    .seg-bar {
+      display: flex;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--bg-subtle);
+      gap: 2px;
+      margin-bottom: 16px;
+    }
+
+    .seg-slice {
+      height: 100%;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .seg-slice:hover { opacity: 0.85; }
+
+    .cat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cat-row {
+      display: grid;
+      grid-template-columns: 14px minmax(0, 1fr) auto auto;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      color: inherit;
+      width: 100%;
+      transition: all 0.15s ease;
+    }
+
+    .cat-row:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border);
+    }
+
+    .cat-row.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .cat-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+    }
+
+    .cat-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .cat-bar-mini {
+      width: 72px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .cat-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .cat-num {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-2);
+      min-width: 72px;
+      text-align: right;
+    }
+
+    .cat-num span {
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 12px;
+      margin-left: 4px;
+    }
+
+    /* ==========================================================================
+       Entity & Keyword Radar
+       ========================================================================== */
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag-chip {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tag-chip:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .tag-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .tag-chip.active .tag-cnt {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .tag-cnt {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       Briefing Feed Controls & Cards
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .search-box i,
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 36px;
+      padding: 0 36px 0 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .kbd-hint {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      pointer-events: none;
+    }
+
+    .filter-seg {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .active-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .active-chips.hidden { display: none; }
+
+    .active-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      cursor: pointer;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .report-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow-xs);
+      transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .report-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .rc-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .rc-cat {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-2);
+    }
+
+    .rc-access {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .rc-access.free {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .rc-access.paid {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .rc-date {
+      margin-left: auto;
+      font-weight: 600;
+    }
+
+    .rc-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      line-height: 1.4;
+      color: var(--text);
+      margin: 0 0 4px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .rc-title:hover { color: var(--accent); }
+
+    .rc-title-en {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rc-summary {
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: var(--text-2);
+      margin: 0 0 14px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .rc-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+
+    .rc-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .rc-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .rc-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .rc-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .rc-btn.primary {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .rc-btn.primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .load-more-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    /* ==========================================================================
+       Slide-Over Quick Preview Drawer
+       ========================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(9, 9, 11, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open { display: flex; }
+
+    .drawer {
+      width: min(680px, 100vw);
+      height: 100vh;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      animation: slideIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(32px); opacity: 0.7; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .drawer-head {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 28px 40px;
+    }
+
+    .drawer-title {
+      font-size: 23px;
+      font-weight: 800;
+      line-height: 1.35;
+      margin: 10px 0 6px;
+    }
+
+    .drawer-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0 0 20px;
+    }
+
+    .drawer-sec {
+      margin-top: 22px;
+    }
+
+    .drawer-sec h4 {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .drawer-callout {
+      padding: 16px 18px;
+      border-radius: 0 12px 12px 0;
+      background: var(--callout-bg);
+      border-left: 5px solid var(--accent);
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--sub);
+    }
+
+    .drawer-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .drawer-list li {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text-2);
+    }
+
+    .drawer-list strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 3px;
+      font-size: 14.5px;
+    }
+
+    .drawer-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .drawer-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .drawer-table th, .drawer-table td {
+      padding: 9px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .drawer-table th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--text-2);
+    }
+
+    .drawer-foot {
+      padding: 14px 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 80;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--text);
+      color: var(--bg);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .empty-box {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      border: 1px dashed var(--border-strong);
+      border-radius: 16px;
+      color: var(--muted);
+    }
+
+    /* index.html 탭 임베드 모드: 중복 상단 헤더 숨기고 여백 최적화 */
+    html.embedded .topbar { display: none; }
+    html.embedded .container { padding-top: 22px; }
+    html.embedded .section, html.embedded #overview { scroll-margin-top: 18px; }
+    .embed-status { display: none; }
+    html.embedded .embed-status { display: inline-flex; margin-left: 8px; }
+
+    /* Responsive */
+    @media (max-width: 1120px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .col-7, .col-5 { grid-column: span 12; }
+      .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pipeline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 720px) {
+      .topbar-inner { padding: 0 14px; }
+      .status-pill { display: none; }
+      .container { padding: 20px 14px 72px; }
+      .grid-4, .cards-grid, .pipeline-grid, .folder-grid { grid-template-columns: 1fr; }
+      .hero-title { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#overview" class="brand">
+        <div class="brand-mark"><i data-lucide="cpu" style="width:16px;height:16px;"></i></div>
+        <div>
+          <div class="brand-title">SemiAnalysis Hub</div>
+          <div class="brand-sub">url-monitor</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="섹션 이동">
+        <a href="#overview" class="nav-link active">개요</a>
+        <a href="#analytics" class="nav-link">트렌드·영역</a>
+        <a href="#briefings" class="nav-link">최신 브리핑</a>
+      </nav>
+
+      <div class="top-actions">
+        <span class="status-pill" id="liveStatusPill" title="자동 크롤링 파이프라인 최근 상태">
+          <span class="status-dot"></span>
+          <span id="liveStatusText">데이터 로드 중...</span>
+        </span>
+        <a href="index.html" class="btn btn-primary">
+          <i data-lucide="panel-left" style="width:15px;height:15px;"></i>
+          <span>3분할 리포트 리더</span>
+        </a>
+        <button id="themeToggleBtn" class="btn" type="button" onclick="toggleTheme()" title="라이트/다크 모드 전환">☾ Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Header -->
+    <section id="overview" style="scroll-margin-top: 76px;">
+      <div class="hero-head">
+        <div>
+          <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+            <div class="hero-eyebrow" style="margin-bottom:0;">
+              <i data-lucide="sparkles" style="width:13px;height:13px;"></i>
+              <span>수집 데이터 기준</span>
+            </div>
+            <span class="status-pill embed-status">
+              <span class="status-dot"></span>
+              <span id="embedStatusText">데이터 로드 중...</span>
+            </span>
+          </div>
+          <h1 class="hero-title">반도체·AI 리포트 현황</h1>
+          <p class="hero-desc" id="heroDesc">
+            모아둔 SemiAnalysis 리포트의 연도·주제별 분포와 최신 요약을 봅니다.
+          </p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="#briefings" class="btn">
+            <i data-lucide="search" style="width:14px;height:14px;"></i>
+            <span>최신 글 보기</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 4 Hero KPI Bento Cards -->
+      <div class="grid-4" id="kpiGrid"></div>
+    </section>
+
+    <!-- Visual Analytics Bento Grid -->
+    <section id="analytics" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">
+            <i data-lucide="bar-chart-3" style="width:18px;height:18px;color:var(--accent);"></i>
+            <span>연도·주제별 분포</span>
+          </h2>
+          <p class="section-sub">막대나 항목을 누르면 아래 글 목록이 걸러집니다.</p>
+        </div>
+      </div>
+
+      <div class="grid-12">
+        <!-- Yearly Velocity -->
+        <div class="bento-card col-7">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">연도별 발행·분석 추이</h3>
+              <p class="card-desc" id="yearChartDesc">발행일 기준 연도별 누적 리포트 분포</p>
+            </div>
+            <span class="pill-hint" id="yearPeakPill">클릭하여 연도 필터</span>
+          </div>
+          <div class="chart-wrap">
+            <div class="year-bars" id="yearBars"></div>
+            <div class="year-labels" id="yearLabels"></div>
+          </div>
+        </div>
+
+        <!-- Category Breakdown -->
+        <div class="bento-card col-5">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">주제별 비중</h3>
+              <p class="card-desc">리더(index.html)와 같은 분류</p>
+            </div>
+            <span class="pill-hint">클릭하여 영역 필터</span>
+          </div>
+          <div class="seg-bar" id="catSegBar"></div>
+          <div class="cat-list" id="catList"></div>
+        </div>
+
+        <!-- Entity / Keyword Radar -->
+        <div class="bento-card col-12">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">자주 나온 키워드</h3>
+              <p class="card-desc">요약본에서 많이 나온 키워드 상위 20개</p>
+            </div>
+            <span class="pill-hint">태그 클릭 시 관련 브리핑만 보기</span>
+          </div>
+          <div class="tag-cloud" id="tagCloud"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scannable Briefing Feed -->
+    <section id="briefings" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">
+            <i data-lucide="newspaper" style="width:18px;height:18px;color:var(--accent);"></i>
+            <span>최신 요약</span>
+          </h2>
+          <p class="section-sub">핵심 내용만 먼저 보고, 더 읽고 싶으면 리더로 열면 됩니다.</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="pill-hint tabular" id="feedCountLabel">0건 표시</span>
+          <a id="openInReaderBtn" href="index.html" onclick="return openReaderFromDash(event)" class="btn">
+            <span>현재 조건으로 리더 열기</span>
+            <i data-lucide="arrow-up-right" style="width:14px;height:14px;"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <div class="search-box">
+          <i data-lucide="search" style="width:15px;height:15px;"></i>
+          <input id="searchInput" class="search-input" type="search" placeholder="제목, 요약, 기업명(NVIDIA, TSMC, HBM 등) 검색..." oninput="onSearch(this.value)">
+          <span class="kbd-hint">/</span>
+        </div>
+
+        <div class="filter-seg" role="group" aria-label="공개 범위 필터">
+          <button class="seg-btn active" data-access="all" onclick="setAccessFilter('all')">전체</button>
+          <button class="seg-btn" data-access="free" onclick="setAccessFilter('free')">무료 전문</button>
+          <button class="seg-btn" data-access="paid" onclick="setAccessFilter('paid')">유료 미리보기</button>
+        </div>
+
+        <button id="resetFilterBtn" class="btn" type="button" onclick="resetFilters()" style="display:none;">
+          <i data-lucide="rotate-ccw" style="width:13px;height:13px;"></i>
+          <span>필터 초기화</span>
+        </button>
+      </div>
+
+      <!-- Active Filter Pills -->
+      <div class="active-chips hidden" id="activeChips"></div>
+
+      <!-- Cards Grid -->
+      <div class="cards-grid" id="cardsGrid"></div>
+
+      <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
+        <button class="btn" type="button" onclick="loadMoreCards()" id="loadMoreBtn">더 보기</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quick Preview Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="if(event.target===this) closeDrawer()">
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-head">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;" id="drawerMeta"></div>
+        <button class="btn" type="button" onclick="closeDrawer()" style="height:30px;padding:0 10px;">✕ 닫기</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+      <div class="drawer-foot">
+        <a id="drawerOriginalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn">
+          <i data-lucide="external-link" style="width:14px;height:14px;"></i>
+          <span>Substack 원문</span>
+        </a>
+        <a id="drawerReaderLink" href="index.html" onclick="return openReaderSlug(event, this.dataset.slug)" class="btn btn-accent">
+          <span>3분할 리더에서 전문 보기</span>
+          <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast">복사되었습니다.</div>
+
+  <!-- Live Pipeline Data (file:// & http:// 모두 완벽 동작) -->
+  <script src="assets/data.js?v=20261227_150358"></script>
+  <script src="assets/dashboard_meta.js?v=20261227_150358"></script>
+
+  <script>
+    /* ==========================================================================
+       1. 데이터 & 카테고리 분류 (index.html과 100% 동일 규칙)
+       ========================================================================== */
+    const RAW_POSTS = Array.isArray(window.POSTS) ? window.POSTS : [];
+    const META = window.DASHBOARD_META || {};
+    const STATS = META.stats || {};
+
+    const CATEGORIES = [
+      { id: 'packaging-memory', name: '패키징·메모리', color: 'var(--c-pack)' },
+      { id: 'accelerator',      name: '가속기',       color: 'var(--c-acc)' },
+      { id: 'datacenter-infra', name: '데이터센터·인프라', color: 'var(--c-dc)' },
+      { id: 'strategy-geo',     name: '전략·지정학',   color: 'var(--c-geo)' },
+      { id: 'llm-economics',    name: 'LLM 경제성',   color: 'var(--c-llm)' },
+      { id: 'etc',              name: '기타',         color: 'var(--c-etc)' }
+    ];
+    const CAT_MAP = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
+
+    const CATEGORY_CODE_MAP = {
+      mem: 'packaging-memory', chip: 'packaging-memory', acc: 'accelerator',
+      model: 'llm-economics', dc: 'datacenter-infra', biz: 'strategy-geo'
+    };
+
+    const CATEGORY_RULES = [
+      { id: 'strategy-geo', re: /sanction|export[- ]control|tool[- ]ban|cold[- ]war|economic[- ]war|\bccp\b|arm[- ]china|chips[- ]act|evade|regionali[sz]ation|\bscam\b|\bheist\b|lose[- ]semiconductors|diffusion|\bipo\b|earnings|roundup|dividend|bear[- ]market|\buae\b|middle[- ]east|sovereign|소버린|수출|제재|규제/i },
+      { id: 'packaging-memory', re: /\bhbm|memory|dram|nand|flash|3d[- ]x[- ]point|packaging|hybrid[- ]bonding|cowos|foundr|globalfoundries|\btsmc\b|\bsmic\b|\bcxmt\b|\bfabs?\b(?!ric)|wafer(?![- ]scale)|lithograph|\blitho\b|\beuv\b|high[- ]na|gate[- ]all[- ]around|backside[- ]power|\d+nm|silicon[- ]carbide|\bsic\b|reticle|transistor|moore|semiconductor[- ]manufacturing|capital[- ]equipment|\bkla\b|onto[- ]innovation|veeco|kulicke|kokusai|aehr|acm[- ]research|process[- ]control|\becrc|\bectc|\biedm|\bvlsi|\basml\b|\bdisco\b|메모리|패키징|파운드리|공정|오프로딩|\bhbm/i },
+      { id: 'datacenter-infra', re: /datacenter|data[- ]center|\bgrid\b|\bpower\b|800vdc|cooling|infiniband|interconnect|co-?packaged|\bcpo\b|optical|photonic|\bocs\b|neocloud|clustermax|colossus|network|copper|water|ratepayer|moratorium|marvell|cables?\b|connectivity|astera|supermicro|\bdell\b|server|brackb|gigawatt|데이터센터|전력|네오클라우드|클러스터/i },
+      { id: 'llm-economics', re: /\btokens?\b|inference|\brl\b|reinforcement|reasoning|deepseek|\bgpt|claude|gemini|sparse|quantization|\bllm\b|language[- ]model|transformer|coding[- ]assistant|open[- ]models?|model[- ]labs?|kimi|inferencemax|inferencex|agent|compiler|miscompile|on[- ]device|search[- ]architecture|brick[- ]wall|embedding|\bo1\b|추론|모델|토큰|컴파일러|강화학습|임베딩/i },
+      { id: 'accelerator', re: /blackwell|rubin|nvidia|nvl72|\bgb[23]00|\bh100|\btpu|cerebras|trainium|\bmi[34]\d\d|\bgpu|tensor|accelerator|groq|chiplet|dojo|wormhole|tenstorrent|graphcore|rivos|risc-v|\bxeon|\bgenoa|emerald[- ]rapids|meteor[- ]lake|ampere|\bcxl\b|\bvpu|\bdpu|\basic\b|custom[- ]silicon|chip[- ]team|die[- ]shot|architecture|caliptra|\bhopper|\bamd\b|\bm2\b|\ba1[45]\b|ascend|가속기|엔비디아|세레브라스|cerebras|\bgpu/i }
+    ];
+
+    const SUBS = {
+      'packaging-memory': [
+        { name: '패키징', re: /packaging|hybrid[- ]bonding|cowos|\bectc|chiplet|패키징|오프로딩/i },
+        { name: 'HBM·DRAM·NAND', re: /\bhbm|memory|dram|nand|flash|3d[- ]x[- ]point|메모리/i },
+        { name: '파운드리·공정', re: /foundr|globalfoundries|\btsmc\b|\bsmic\b|\bcxmt\b|\bfabs?\b(?!ric)|wafer|lithograph|\blitho\b|\beuv\b|high[- ]na|gate[- ]all|backside|\d+nm|silicon[- ]carbide|\bsic\b|reticle|transistor|moore|capital[- ]equipment|\bkla\b|onto[- ]innovation|veeco|kulicke|kokusai|aehr|acm[- ]research|process[- ]control|\basml\b|\bdisco\b|파운드리|공정/i }
+      ],
+      'accelerator': [
+        { name: 'NVIDIA', re: /blackwell|rubin|nvidia|nvl72|\bgb[23]00|\bh100|hopper|엔비디아/i },
+        { name: 'AMD·커스텀 ASIC', re: /\btpu|trainium|\bmi[34]\d\d|\bamd\b|\basic\b|custom[- ]silicon|groq|cerebras|dojo|wormhole|tenstorrent|graphcore|rivos|ascend|세레브라스/i },
+        { name: 'CPU·아키텍처', re: /xeon|genoa|emerald[- ]rapids|meteor[- ]lake|ampere|risc-v|\bm2\b|\ba1[45]\b|\bcxl\b|architecture|die[- ]shot|caliptra|\bvpu|\bdpu/i }
+      ],
+      'datacenter-infra': [
+        { name: '전력·냉각', re: /\bgrid\b|\bpower\b|800vdc|cooling|\bwater\b|gigawatt|ratepayer|moratorium|전력/i },
+        { name: '네트워크·광학', re: /infiniband|interconnect|co-?packaged|\bcpo\b|optical|photonic|\bocs\b|network|copper|cables?\b|connectivity|marvell|astera/i },
+        { name: '클라우드·클러스터', re: /neocloud|clustermax|colossus|supermicro|\bdell\b|server|brackb|datacenter|data[- ]center|데이터센터|네오클라우드|클러스터/i }
+      ],
+      'llm-economics': [
+        { name: '추론·토큰 경제', re: /\btokens?\b|inference|추론|토큰|sparse|quantization|on[- ]device|inferencemax|inferencex/i },
+        { name: '모델·학습', re: /\brl\b|reinforcement|reasoning|deepseek|\bgpt|claude|gemini|kimi|\bllm\b|language[- ]model|transformer|open[- ]models?|model[- ]labs?|anthropic|openai|superintelligence|모델|강화학습/i },
+        { name: 'AI 응용·로보틱스', re: /robot|autonomy|labor|automation|로봇/i },
+        { name: '소프트웨어·에이전트', re: /agent|compiler|miscompile|coding[- ]assistant|embedding|search[- ]architecture|컴파일러|임베딩/i }
+      ],
+      'strategy-geo': [
+        { name: '수출통제·제재', re: /sanction|export[- ]control|tool[- ]ban|chips[- ]act|evade|diffusion|arm[- ]china|수출|제재|규제/i },
+        { name: '중국·지정학', re: /china|chinese|cold[- ]war|economic[- ]war|\bccp\b|\buae\b|middle[- ]east|sovereign|regionali[sz]ation|중국|소버린/i },
+        { name: '시장·실적', re: /\bipo\b|earnings|roundup|dividend|bear[- ]market|\bscam\b|\bheist\b|lose[- ]semiconductors|oracle|compute[- ]market/i }
+      ]
+    };
+
+    function detectCategory(slug, extraText, code) {
+      if (code && CATEGORY_CODE_MAP[code]) return CATEGORY_CODE_MAP[code];
+      const text = ((slug || '').replace(/-/g, ' ') + ' ' + (extraText || '')).toLowerCase();
+      for (const r of CATEGORY_RULES) if (r.re.test(text)) return r.id;
+      for (const [id, list] of Object.entries(SUBS)) if (list.some(s => s.re.test(text))) return id;
+      return 'etc';
+    }
+
+    function esc(v) {
+      return String(v == null ? '' : v)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function cleanExcerpt(raw) {
+      if (!raw) return '요약 정보가 없습니다. 원문 링크를 확인하세요.';
+      const lines = String(raw).split('\n').map(l => l.trim()).filter(Boolean);
+      const first = lines[0] || '';
+      const second = lines[1] ? ' ' + lines[1].replace(/^(배경|핵심\s*팩트|영향도|단서)\s*[:：]\s*/, '') : '';
+      return (first + second).replace(/^\s*(핵심\s*요약|요약)\s*[:：]\s*/, '').trim();
+    }
+
+    // 고유 슬러그 기준 정규화
+    const ARTICLES = [];
+    const seen = new Set();
+    const tagsBySlug = META.tags_by_slug || {};
+    const authorsBySlug = META.authors_by_slug || {};
+    const readTimeBySlug = META.read_time_by_slug || {};
+
+    RAW_POSTS.forEach(p => {
+      const slug = (p.slug || (p.url || '').replace(/\/+$/, '').split('/').pop() || '').trim();
+      if (!slug || seen.has(slug)) return;
+      seen.add(slug);
+      const title = p.title_ko || p.title || slug;
+      const titleEn = (p.title_ko && p.title) ? p.title : '';
+      const catText = [p.title, p.title_ko].filter(Boolean).join(' ');
+      const categoryId = detectCategory(slug, catText, p.category);
+      const publishDate = p.published_at ? String(p.published_at).slice(0, 10) : '';
+      const year = publishDate ? publishDate.slice(0, 4) : '';
+      const tags = tagsBySlug[slug] || (Array.isArray(p.entities) ? p.entities : []);
+
+      ARTICLES.push({
+        slug,
+        title,
+        titleEn,
+        categoryId,
+        publishDate,
+        year,
+        paywalled: !!p.paywalled,
+        summary: p.summary || '',
+        excerpt: cleanExcerpt(p.summary),
+        points: Array.isArray(p.points) ? p.points.filter(Boolean) : [],
+        takeaway: p.takeaway || '',
+        tags,
+        author: authorsBySlug[slug] || '',
+        readTime: readTimeBySlug[slug] || null,
+        url: p.url || `https://newsletter.semianalysis.com/p/${slug}`,
+        hasDetail: !!p.has_detail
+      });
+    });
+
+    ARTICLES.sort((a, b) => (b.publishDate || '').localeCompare(a.publishDate || ''));
+
+    /* ==========================================================================
+       2. 애플리케이션 상태
+       ========================================================================== */
+    const state = {
+      year: null,
+      cat: null,
+      tag: null,
+      access: 'all',
+      query: '',
+      visible: 9
+    };
+
+    const DETAIL_CACHE = {};
+    const IS_EMBEDDED = document.documentElement.classList.contains('embedded');
+
+    /* index.html 탭 임베드 통신: 테마 동기화 & 리더 탭 바로 열기 */
+    window.addEventListener('message', (e) => {
+      const msg = e.data;
+      if (msg && msg.type === 'sa-theme') {
+        document.documentElement.classList.toggle('dark', msg.theme === 'dark');
+        updateThemeBtn();
+      }
+    });
+
+    function openReaderSlug(ev, slug) {
+      if (!IS_EMBEDDED) return true;
+      if (ev) ev.preventDefault();
+      closeDrawer();
+      try { window.parent.postMessage({ type: 'sa-open-reader', slug: slug || '' }, '*'); } catch (e) {}
+      return false;
+    }
+
+    function openReaderFromDash(ev) {
+      if (!IS_EMBEDDED) return true;
+      if (ev) ev.preventDefault();
+      try {
+        window.parent.postMessage({
+          type: 'sa-open-reader',
+          cat: state.cat || '',
+          year: state.year || '',
+          q: state.query.trim() || state.tag || ''
+        }, '*');
+      } catch (e) {}
+      return false;
+    }
+
+    /* ==========================================================================
+       3. 테마 관리 (index.html과 동기화)
+       ========================================================================== */
+    function updateThemeBtn() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const btn = document.getElementById('themeToggleBtn');
+      if (btn) btn.textContent = isDark ? '☀ Light' : '☾ Dark';
+    }
+
+    function toggleTheme() {
+      const nextDark = !document.documentElement.classList.contains('dark');
+      document.documentElement.classList.toggle('dark', nextDark);
+      try { localStorage.setItem('semianalysis_theme', nextDark ? 'dark' : 'light'); } catch (e) {}
+      updateThemeBtn();
+    }
+
+    /* ==========================================================================
+       4. 상단 상태바 & KPI 카드 렌더
+       ========================================================================== */
+    function renderHeaderAndKPIs() {
+      const lastRun = META.last_run || {};
+      const statusText = lastRun.timestamp
+        ? `${lastRun.status || '정상'} · ${lastRun.timestamp.slice(0, 16)}`
+        : `${ARTICLES.length}건 로드됨`;
+      document.getElementById('liveStatusText').textContent = statusText;
+      const embedStatusEl = document.getElementById('embedStatusText');
+      if (embedStatusEl) embedStatusEl.textContent = statusText;
+
+      const latestDate = META.latest_published || (ARTICLES[0] && ARTICLES[0].publishDate) || '-';
+      const earliestYear = (META.earliest_published || '2020').slice(0, 4);
+      const latestYear = latestDate.slice(0, 4) || '2026';
+      const latestYearCnt = ARTICLES.filter(a => a.year === latestYear).length;
+      const freeCnt = STATS.free != null ? STATS.free : ARTICLES.filter(a => !a.paywalled).length;
+      const paidCnt = STATS.paid != null ? STATS.paid : ARTICLES.filter(a => a.paywalled).length;
+      const detailCnt = STATS.with_detail != null ? STATS.with_detail : ARTICLES.filter(a => a.hasDetail).length;
+      const detailPct = ARTICLES.length ? Math.round((detailCnt / ARTICLES.length) * 100) : 0;
+
+      const sentCnt = STATS.sent != null ? STATS.sent : '-';
+      const pendingCnt = STATS.pending != null ? STATS.pending : 0;
+      const historyCnt = STATS.history != null ? STATS.history : '-';
+      const rawMd = STATS.raw_md != null ? STATS.raw_md : '-';
+      const sumMd = STATS.summary_md != null ? STATS.summary_md : '-';
+      const catalogCnt = STATS.catalog != null ? STATS.catalog : '-';
+      const driveText = STATS.drive_connected ? 'Google Drive 연결됨' : '로컬 저장소 모드';
+
+      const kpis = [
+        {
+          label: '총 수집 · 분석 리포트',
+          icon: 'file-text',
+          value: `${ARTICLES.length.toLocaleString()}건`,
+          sub: `<span class="kpi-badge">상세 요약 ${detailPct}%</span><span>무료 ${freeCnt} · 유료 ${paidCnt}</span>`
+        },
+        {
+          label: '분석 기간 & 최신 발행',
+          icon: 'calendar-range',
+          value: `${earliestYear} – ${latestYear}`,
+          sub: `<span class="kpi-badge">${latestYear}년 ${latestYearCnt}건</span><span>최신 ${latestDate}</span>`
+        },
+        {
+          label: '자동 이메일 다이제스트',
+          icon: 'mail-check',
+          value: `발송 ${sentCnt}건`,
+          sub: `<span class="kpi-badge ${pendingCnt > 0 ? 'warn' : ''}">미발송 대기 ${pendingCnt}건</span><span>이력 ${historyCnt}건</span>`
+        },
+        {
+          label: '저장된 파일',
+          icon: 'hard-drive',
+          value: `${rawMd} / ${sumMd}`,
+          sub: `<span>원문·요약 MD</span><span>· 카탈로그 ${catalogCnt} · ${driveText}</span>`
+        }
+      ];
+
+      document.getElementById('kpiGrid').innerHTML = kpis.map(k => `
+        <div class="bento-card">
+          <div class="kpi-top">
+            <span class="kpi-label">${esc(k.label)}</span>
+            <span class="kpi-icon"><i data-lucide="${k.icon}" style="width:15px;height:15px;"></i></span>
+          </div>
+          <div class="kpi-value tabular">${esc(k.value)}</div>
+          <div class="kpi-sub">${k.sub}</div>
+        </div>
+      `).join('');
+    }
+
+    /* ==========================================================================
+       5. 연도별 차트 & 5대 카테고리 분포
+       ========================================================================== */
+    function renderAnalytics() {
+      // 5-1. 연도별 집계
+      const yMap = {};
+      ARTICLES.forEach(a => { if (a.year) yMap[a.year] = (yMap[a.year] || 0) + 1; });
+      const years = Object.keys(yMap).sort();
+      const maxY = Math.max(1, ...Object.values(yMap));
+      const peakYear = years.reduce((best, y) => (yMap[y] > (yMap[best] || 0) ? y : best), years[0] || '');
+
+      if (peakYear) {
+        const prevY = String(Number(peakYear) - 1);
+        const growth = yMap[prevY] ? ` · 전년 대비 +${Math.round(((yMap[peakYear] - yMap[prevY]) / yMap[prevY]) * 100)}%` : '';
+        document.getElementById('yearPeakPill').textContent = `${peakYear}년 최다 ${yMap[peakYear]}건${growth}`;
+      }
+
+      document.getElementById('yearBars').innerHTML = years.map(y => {
+        const cnt = yMap[y];
+        const px = Math.max(8, Math.round((cnt / maxY) * 150));
+        const isActive = state.year === y;
+        const isDimmed = state.year && !isActive;
+        return `
+          <button class="year-col ${isActive ? 'active' : ''} ${isDimmed ? 'dimmed' : ''}" type="button" onclick="toggleYear('${y}')" title="${y}년 리포트 ${cnt}건 필터링">
+            <div class="year-bar-track">
+              <span class="year-count tabular">${cnt}</span>
+              <div class="year-bar" style="height:${px}px;"></div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('yearLabels').innerHTML = years.map(y =>
+        `<div class="year-lbl tabular ${state.year === y ? 'active' : ''}" onclick="toggleYear('${y}')">${y}</div>`
+      ).join('');
+
+      // 5-2. 카테고리별 집계
+      const cMap = {};
+      CATEGORIES.forEach(c => cMap[c.id] = 0);
+      ARTICLES.forEach(a => cMap[a.categoryId] = (cMap[a.categoryId] || 0) + 1);
+      const activeCats = CATEGORIES.filter(c => cMap[c.id] > 0).sort((a, b) => cMap[b.id] - cMap[a.id]);
+      const total = Math.max(1, ARTICLES.length);
+
+      document.getElementById('catSegBar').innerHTML = activeCats.map(c => {
+        const pct = (cMap[c.id] / total) * 100;
+        return `<div class="seg-slice" style="width:${pct}%;background:${c.color};" title="${c.name}: ${cMap[c.id]}건 (${pct.toFixed(1)}%)" onclick="toggleCat('${c.id}')"></div>`;
+      }).join('');
+
+      document.getElementById('catList').innerHTML = activeCats.map(c => {
+        const cnt = cMap[c.id];
+        const pct = Math.round((cnt / total) * 100);
+        const on = state.cat === c.id;
+        return `
+          <button class="cat-row ${on ? 'active' : ''}" type="button" onclick="toggleCat('${c.id}')">
+            <span class="cat-dot" style="background:${c.color};"></span>
+            <span class="cat-name">${esc(c.name)}</span>
+            <div class="cat-bar-mini"><div class="cat-bar-fill" style="width:${pct}%;background:${c.color};"></div></div>
+            <span class="cat-num tabular">${cnt}건<span>${pct}%</span></span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    /* ==========================================================================
+       6. 핵심 키워드 레이더
+       ========================================================================== */
+    function renderTagCloud() {
+      const topTags = Array.isArray(META.top_tags) && META.top_tags.length
+        ? META.top_tags.slice(0, 20)
+        : [];
+      const wrap = document.getElementById('tagCloud');
+      if (!topTags.length) {
+        wrap.innerHTML = `<span style="font-size:13px;color:var(--muted);">카탈로그 태그 데이터가 없습니다. <code>python build_site.py</code>를 실행해 주세요.</span>`;
+        return;
+      }
+      wrap.innerHTML = topTags.map(([tag, cnt]) => {
+        const on = state.tag === tag;
+        return `
+          <button class="tag-chip ${on ? 'active' : ''}" type="button" onclick="toggleTag('${esc(tag)}')">
+            <span>${esc(tag)}</span>
+            <span class="tag-cnt tabular">${cnt}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    /* ==========================================================================
+       7. 브리핑 필터링 & 카드 렌더
+       ========================================================================== */
+    function getFiltered() {
+      const q = state.query.trim().toLowerCase();
+      return ARTICLES.filter(a => {
+        if (state.year && a.year !== state.year) return false;
+        if (state.cat && a.categoryId !== state.cat) return false;
+        if (state.access === 'free' && a.paywalled) return false;
+        if (state.access === 'paid' && !a.paywalled) return false;
+        if (state.tag) {
+          const tl = state.tag.toLowerCase();
+          const inTags = a.tags.some(t => t.toLowerCase() === tl);
+          const inText = (a.title + ' ' + a.titleEn + ' ' + a.summary + ' ' + a.slug).toLowerCase().includes(tl);
+          if (!inTags && !inText) return false;
+        }
+        if (q) {
+          const hay = (a.title + ' ' + a.titleEn + ' ' + a.summary + ' ' + a.takeaway + ' ' + a.slug + ' ' + a.tags.join(' ')).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function updateReaderLink() {
+      const params = new URLSearchParams();
+      if (state.cat) params.set('cat', state.cat);
+      if (state.year) params.set('year', state.year);
+      const q = state.query.trim() || state.tag || '';
+      if (q) params.set('q', q);
+      const qs = params.toString();
+      document.getElementById('openInReaderBtn').href = qs ? `index.html?${qs}` : 'index.html';
+    }
+
+    function renderActiveChips() {
+      const chips = [];
+      if (state.year) chips.push({ label: `연도: ${state.year}`, action: "toggleYear('" + state.year + "')" });
+      if (state.cat) chips.push({ label: `영역: ${(CAT_MAP[state.cat] || {}).name || state.cat}`, action: "toggleCat('" + state.cat + "')" });
+      if (state.tag) chips.push({ label: `키워드: ${state.tag}`, action: "toggleTag('" + esc(state.tag) + "')" });
+      if (state.access !== 'all') chips.push({ label: state.access === 'free' ? '무료 전문만' : '유료 미리보기만', action: "setAccessFilter('all')" });
+      if (state.query.trim()) chips.push({ label: `검색: "${state.query.trim()}"`, action: "clearSearch()" });
+
+      const el = document.getElementById('activeChips');
+      const resetBtn = document.getElementById('resetFilterBtn');
+      if (!chips.length) {
+        el.classList.add('hidden');
+        el.innerHTML = '';
+        resetBtn.style.display = 'none';
+        return;
+      }
+      resetBtn.style.display = 'inline-flex';
+      el.classList.remove('hidden');
+      el.innerHTML = chips.map(c =>
+        `<button class="active-pill" type="button" onclick="${c.action}"><span>${esc(c.label)}</span><span>✕</span></button>`
+      ).join('');
+    }
+
+    function renderCards() {
+      const list = getFiltered();
+      document.getElementById('feedCountLabel').textContent = `검색 결과 ${list.length.toLocaleString()}건 / 전체 ${ARTICLES.length}건`;
+      renderActiveChips();
+      updateReaderLink();
+
+      const grid = document.getElementById('cardsGrid');
+      const wrap = document.getElementById('loadMoreWrap');
+
+      if (!list.length) {
+        grid.innerHTML = `
+          <div class="empty-box">
+            <p style="font-size:16px;font-weight:700;color:var(--text);margin:0 0 6px;">조건에 맞는 리포트가 없습니다</p>
+            <p style="font-size:13.5px;margin:0 0 14px;">필터를 완화하거나 다른 키워드로 검색해 보세요.</p>
+            <button class="btn btn-accent" type="button" onclick="resetFilters()">모든 필터 초기화</button>
+          </div>
+        `;
+        wrap.style.display = 'none';
+        return;
+      }
+
+      const shown = list.slice(0, state.visible);
+      const remaining = list.length - shown.length;
+
+      grid.innerHTML = shown.map(a => {
+        const cat = CAT_MAP[a.categoryId] || CAT_MAP.etc;
+        const tagHtml = a.tags.slice(0, 3).map(t => `<span class="rc-tag">${esc(t)}</span>`).join('');
+        return `
+          <article class="report-card">
+            <div class="rc-meta">
+              <span class="rc-cat">
+                <span class="cat-dot" style="width:7px;height:7px;background:${cat.color};"></span>
+                <span>${esc(cat.name)}</span>
+              </span>
+              <span class="rc-access ${a.paywalled ? 'paid' : 'free'}">${a.paywalled ? '유료' : '무료'}</span>
+              ${a.readTime ? `<span>· 약 ${a.readTime}분</span>` : ''}
+              <span class="rc-date tabular">${esc(a.publishDate || '날짜 미확인')}</span>
+            </div>
+
+            <h3 class="rc-title" onclick="openDrawer('${esc(a.slug)}')">${esc(a.title)}</h3>
+            ${a.titleEn ? `<p class="rc-title-en">${esc(a.titleEn)}</p>` : ''}
+
+            <p class="rc-summary">${esc(a.excerpt)}</p>
+
+            ${tagHtml ? `<div class="rc-tags">${tagHtml}</div>` : ''}
+
+            <div class="rc-foot">
+              <button class="rc-btn primary" type="button" onclick="openDrawer('${esc(a.slug)}')">
+                <i data-lucide="eye" style="width:13px;height:13px;"></i>
+                <span>빠른 미리보기</span>
+              </button>
+              <div style="display:flex;gap:6px;">
+                <a class="rc-btn" href="index.html?slug=${encodeURIComponent(a.slug)}" onclick="return openReaderSlug(event, '${esc(a.slug)}')">
+                  <span>리더</span>
+                  <i data-lucide="arrow-right" style="width:13px;height:13px;"></i>
+                </a>
+                <a class="rc-btn" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer" title="Substack 원문 열기" style="padding:5px 8px;">
+                  <i data-lucide="external-link" style="width:13px;height:13px;"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      if (remaining > 0) {
+        wrap.style.display = 'flex';
+        document.getElementById('loadMoreBtn').textContent = `브리핑 더 보기 (남은 ${remaining.toLocaleString()}건)`;
+      } else {
+        wrap.style.display = 'none';
+      }
+
+      lucide.createIcons();
+    }
+
+    /* ==========================================================================
+       8. 빠른 미리보기 드로어 (상세 요약 assets/summaries/<slug>.js 동적 로드)
+       ========================================================================== */
+    function fetchDetailScript(slug) {
+      if (DETAIL_CACHE[slug]) return Promise.resolve(DETAIL_CACHE[slug]);
+      return new Promise((resolve, reject) => {
+        const el = document.createElement('script');
+        el.src = 'assets/summaries/' + encodeURIComponent(slug) + '.js';
+        el.onload = () => {
+          el.remove();
+          const d = (window.POST_DETAIL || {})[slug];
+          if (d) { DETAIL_CACHE[slug] = d; resolve(d); } else reject(new Error('empty'));
+        };
+        el.onerror = () => { el.remove(); reject(new Error('failed')); };
+        document.head.appendChild(el);
+      });
+    }
+
+    function openDrawer(slug) {
+      const a = ARTICLES.find(x => x.slug === slug);
+      if (!a) return;
+      const cat = CAT_MAP[a.categoryId] || CAT_MAP.etc;
+
+      document.getElementById('drawerMeta').innerHTML = `
+        <span class="rc-cat">
+          <span class="cat-dot" style="width:7px;height:7px;background:${cat.color};"></span>
+          <span>${esc(cat.name)}</span>
+        </span>
+        <span class="rc-access ${a.paywalled ? 'paid' : 'free'}">${a.paywalled ? '유료 구독' : '무료 전문'}</span>
+        <span style="font-size:12.5px;color:var(--muted);font-weight:600;" class="tabular">${esc(a.publishDate || '날짜 미확인')}</span>
+        ${a.author ? `<span style="font-size:12.5px;color:var(--muted);">· ${esc(a.author)}</span>` : ''}
+      `;
+
+      document.getElementById('drawerOriginalLink').href = a.url;
+      const readerLink = document.getElementById('drawerReaderLink');
+      readerLink.href = `index.html?slug=${encodeURIComponent(a.slug)}`;
+      readerLink.dataset.slug = a.slug;
+
+      renderDrawerContent(a, DETAIL_CACHE[a.slug] || null);
+      document.getElementById('drawerBackdrop').classList.add('open');
+      document.body.style.overflow = 'hidden';
+
+      if (a.hasDetail && !DETAIL_CACHE[a.slug]) {
+        fetchDetailScript(a.slug)
+          .then(d => {
+            if (document.getElementById('drawerBackdrop').classList.contains('open')) {
+              renderDrawerContent(a, d);
+            }
+          })
+          .catch(() => {});
+      }
+    }
+
+    function renderDrawerContent(a, detail) {
+      let html = `
+        <h2 class="drawer-title" id="drawerTitle">${esc(a.title)}</h2>
+        ${a.titleEn ? `<p class="drawer-sub">${esc(a.titleEn)}</p>` : '<div style="height:10px;"></div>'}
+      `;
+
+      // Executive Summary
+      const summaryText = (detail && detail.summary && detail.summary.length)
+        ? detail.summary.map(it => (it.text || '').trim()).filter(Boolean).join(' ')
+        : a.summary;
+
+      html += `
+        <div class="drawer-sec" style="margin-top:0;">
+          <h4><i data-lucide="sparkles" style="width:14px;height:14px;color:var(--accent);"></i> Executive Summary</h4>
+          <div class="drawer-callout">${esc(summaryText)}</div>
+        </div>
+      `;
+
+      // Key Insights
+      if (detail && detail.insights && detail.insights.length) {
+        const grouped = [];
+        let cur = null;
+        detail.insights.forEach(ins => {
+          const t = (ins.title || '').trim();
+          if (t.includes('원문 근거') || t === '원문근거') return;
+          if ((t.includes('필자 판단') || t === '필자판단') && cur) {
+            const txt = (ins.items || []).map(i => i.text).filter(Boolean).join(' ');
+            if (txt) cur.desc = txt;
+            return;
+          }
+          cur = { tag: ins.tag || '', title: t, desc: (ins.items || []).map(i => i.text).filter(Boolean).join(' ') };
+          grouped.push(cur);
+        });
+        if (grouped.length) {
+          html += `
+            <div class="drawer-sec">
+              <h4><i data-lucide="lightbulb" style="width:14px;height:14px;color:#f59e0b;"></i> Key Insights</h4>
+              <ul class="drawer-list">
+                ${grouped.map(g => `<li><strong>${g.tag ? `[${esc(g.tag)}] ` : ''}${esc(g.title)}</strong>${esc(g.desc)}</li>`).join('')}
+              </ul>
+            </div>
+          `;
+        }
+      } else if (a.points.length) {
+        html += `
+          <div class="drawer-sec">
+            <h4><i data-lucide="lightbulb" style="width:14px;height:14px;color:#f59e0b;"></i> 핵심 포인트</h4>
+            <ul class="drawer-list">${a.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+          </div>
+        `;
+      }
+
+      // Key Metrics Table
+      if (detail && detail.metrics && detail.metrics.rows && detail.metrics.rows.length) {
+        const head = detail.metrics.head.map(c => `<th>${esc(c)}</th>`).join('');
+        const rows = detail.metrics.rows.slice(0, 6).map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+        html += `
+          <div class="drawer-sec">
+            <h4><i data-lucide="bar-chart-3" style="width:14px;height:14px;color:#0284c7;"></i> Key Metrics</h4>
+            <div class="drawer-table-wrap"><table class="drawer-table"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>
+          </div>
+        `;
+      }
+
+      // Conclusion / Takeaway
+      const conclusionText = (detail && detail.conclusion && detail.conclusion.length)
+        ? detail.conclusion.map(it => (it.text || '').trim()).filter(Boolean).join(' ')
+        : a.takeaway;
+
+      if (conclusionText) {
+        html += `
+          <div class="drawer-sec">
+            <h4><i data-lucide="compass" style="width:14px;height:14px;color:#7c3aed;"></i> Conclusion & 시사점</h4>
+            <div class="drawer-list"><li>${esc(conclusionText)}</li></div>
+          </div>
+        `;
+      }
+
+      if (a.tags.length) {
+        html += `
+          <div class="drawer-sec">
+            <h4>관련 키워드</h4>
+            <div class="rc-tags">${a.tags.map(t => `<span class="rc-tag">#${esc(t)}</span>`).join('')}</div>
+          </div>
+        `;
+      }
+
+      document.getElementById('drawerBody').innerHTML = html;
+      lucide.createIcons();
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawerBackdrop').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    /* ==========================================================================
+       10. 인터랙션 핸들러
+       ========================================================================== */
+    function scrollToBriefings() {
+      const el = document.getElementById('briefings');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function toggleYear(y) {
+      state.year = state.year === y ? null : y;
+      state.visible = 9;
+      renderAnalytics();
+      renderCards();
+      if (state.year) scrollToBriefings();
+    }
+
+    function toggleCat(c) {
+      state.cat = state.cat === c ? null : c;
+      state.visible = 9;
+      renderAnalytics();
+      renderCards();
+      if (state.cat) scrollToBriefings();
+    }
+
+    function toggleTag(t) {
+      state.tag = state.tag === t ? null : t;
+      state.visible = 9;
+      renderTagCloud();
+      renderCards();
+      if (state.tag) scrollToBriefings();
+    }
+
+    function setAccessFilter(val) {
+      state.access = val;
+      state.visible = 9;
+      document.querySelectorAll('.seg-btn[data-access]').forEach(b => {
+        b.classList.toggle('active', b.dataset.access === val);
+      });
+      renderCards();
+    }
+
+    function onSearch(val) {
+      state.query = val;
+      state.visible = 9;
+      renderCards();
+    }
+
+    function clearSearch() {
+      state.query = '';
+      document.getElementById('searchInput').value = '';
+      state.visible = 9;
+      renderCards();
+    }
+
+    function resetFilters() {
+      state.year = null;
+      state.cat = null;
+      state.tag = null;
+      state.access = 'all';
+      state.query = '';
+      state.visible = 9;
+      document.getElementById('searchInput').value = '';
+      document.querySelectorAll('.seg-btn[data-access]').forEach(b => {
+        b.classList.toggle('active', b.dataset.access === 'all');
+      });
+      renderAnalytics();
+      renderTagCloud();
+      renderCards();
+    }
+
+    function loadMoreCards() {
+      state.visible += 12;
+      renderCards();
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('명령어를 클립보드에 복사했습니다.'))
+          .catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('명령어를 클립보드에 복사했습니다.'); } catch (e) {}
+      ta.remove();
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    /* 키보드 단축키: / 검색 포커스, Esc 드로어 닫기 */
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if (document.getElementById('drawerBackdrop').classList.contains('open')) {
+          closeDrawer();
+          return;
+        }
+      }
+      if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+        const inp = document.getElementById('searchInput');
+        inp.focus();
+        inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+
+    /* 네비게이션 스크롤 스파이 */
+    window.addEventListener('scroll', () => {
+      const ids = ['overview', 'analytics', 'briefings'];
+      let current = 'overview';
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 130) current = id;
+      }
+      document.querySelectorAll('.nav-link').forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+    }, { passive: true });
+
+    /* 초기 실행 */
+    window.addEventListener('DOMContentLoaded', () => {
+      updateThemeBtn();
+      renderHeaderAndKPIs();
+      renderAnalytics();
+      renderTagCloud();
+      renderCards();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

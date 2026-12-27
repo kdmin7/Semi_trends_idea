@@ -16,19 +16,20 @@ def build_all():
     if os.path.exists(build_data_script):
         subprocess.run([sys.executable, build_data_script], check=True)
 
-    # 2. Update cache buster in index.html to guarantee browser refresh shows new posts
-    index_path = os.path.join(BASE_DIR, "index.html")
-    if os.path.exists(index_path):
-        with open(index_path, "r", encoding="utf-8") as f:
-            html = f.read()
-        ts = datetime.now().strftime("%Y%m%d_%H%M%S")
-        updated_html = re.sub(r'assets/data\.js\?v=[^"\'\s>]+', f'assets/data.js?v={ts}', html)
-        if updated_html != html:
-            with open(index_path, "w", encoding="utf-8") as f:
-                f.write(updated_html)
+    # 2. Update cache buster in HTML pages to guarantee browser refresh shows new posts
+    pages = ["index.html", "dashboard.html"]
+    ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+    for p in pages:
+        page_path = os.path.join(BASE_DIR, p)
+        if os.path.exists(page_path):
+            with open(page_path, "r", encoding="utf-8") as f:
+                html = f.read()
+            updated_html = re.sub(r'assets/(data|dashboard_meta)\.js\?v=[^"\'\s>]+', rf'assets/\1.js?v={ts}', html)
+            if updated_html != html:
+                with open(page_path, "w", encoding="utf-8") as f:
+                    f.write(updated_html)
 
     # 3. Sync HTML pages and assets to docs/ for static hosting (e.g. GitHub Pages)
-    pages = ["index.html"]
     for p in pages:
         src = os.path.join(BASE_DIR, p)
         if os.path.exists(src):

@@ -31,7 +31,7 @@ SemiAnalysis(Substack) 새 글을 매일 수집·요약해 메일로 보내고, 
 - 한쪽에만 있는 파일은 `python scripts/sync_to_gdrive.py [--dry-run]`로 맞춘다(추가만 하고 지우거나 덮어쓰지 않는다). 신규 글은 `url_monitor_pipeline.py`가 원문 수집·Gemini 요약·Drive 백업을 자동으로 하고, 과거 글의 일괄 요약(`batch_summarize.py`)·동기화는 수동이다.
 
 ## 요약 작성·저장 (수동)
-- 형식은 `semianalysis_summary_prompt.md`(10개 섹션)가 기준이다. 자동 경로(Gemini 한도, Anthropic 키 없음)가 막혀 있으면 원문 md를 읽고 직접 쓴다.
+- 형식은 `semianalysis_summary_prompt.md`(10개 섹션, `ee-tech-summary` 스킬 규칙 통합 반영)가 기준이며, 단건 엔지니어 요약 스킬은 `.agents/skills/ee-tech-summary/SKILL.md` · `.claude/skills/ee-tech-summary/SKILL.md`에 등록돼 있다. 자동 경로(Gemini 한도, Anthropic 키 없음)가 막혀 있으면 원문 md를 읽고 직접 쓴다.
 - 파일 이름은 원문 md 이름에서 `.md`를 뺀 뒤 `_summary.md`를 붙인다(예: `2026-07-08_anthropic-3q26-profit-over-1b-the_summary.md`). 사이트 빌드는 헤더의 `/p/<slug>` URL 또는 제목·파일명으로 글과 맞춘다.
 - 저장은 `storage.save_summary(filename, text, overwrite=True)` 한 번으로 로컬 `summary/`, Drive 연도 폴더, `00_핵심요약_전체`에 모두 쓴다. 경로를 직접 쓰지 않는다. 저장 후 `python build_site.py`로 병합 건수를 확인한다.
 - 원문 frontmatter의 `content`가 `paid-preview`면 수집 범위에 "유료 미리보기(일부)"와 누락 구간을 적고 추측하지 않는다. `free`면 "전문"이다. 원문 수치끼리 어긋나면 "한계 및 주의점"에 계산식과 함께 적는다.
