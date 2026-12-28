@@ -3183,11 +3183,6 @@
     "title_ko": "AMD는 CUDA 해자를 넘을 수 있나 — Advancing AI 2026 점검",
     "category": "acc",
     "takeaway": "AMD가 OpenAI 할인과 소프트웨어 개선으로 CUDA 해자 돌파 시도",
-    "points": [
-      "OpenAI 대상 최대 105% 지분 리베이트 할인",
-      "에이전틱 커널 생성 통한 SW 품질 개선",
-      "MI455X 양산 램프업과 내부 클러스터 안정화 과제"
-    ],
     "entities": [
       "NVIDIA",
       "AMD",
@@ -3674,11 +3669,6 @@
     "title_ko": "문샷 AI Kimi K3 모델 아키텍처와 추론 성능",
     "category": "model",
     "takeaway": "문샷 AI Kimi K3 모델 아키텍처의 혁신과 추론 연산 특성",
-    "points": [
-      "Kimi K3 모델 세부 아키텍처 분석",
-      "초장문 컨텍스트 추론 연산 최적화",
-      "프론티어 모델 대비 벤치마크 결과 비교"
-    ],
     "entities": [
       "Moonshot AI"
     ]
@@ -3738,11 +3728,6 @@
     "title_ko": "메타 초지능 조직 1년 경과 — RL·컴퓨팅 클러스터 진척",
     "category": "biz",
     "takeaway": "메타 초지능 조직 개편 1년간의 강화학습 및 클러스터 구축 경과",
-    "points": [
-      "강화학습(RL) 파이프라인 고도화 진행",
-      "대규모 GPU 컴퓨팅 클러스터 확장 현황",
-      "차세대 오픈 모델 개발 로드맵 점검"
-    ],
     "entities": [
       "Intel",
       "Meta"
@@ -3867,11 +3852,6 @@
     "title_ko": "미국 전력망 병목: 2028년 BTM 데이터센터 40GW+ 가능성",
     "category": "dc",
     "takeaway": "미국 전력망 송전 병목으로 2028년까지 40GW 규모 BTM DC 구축 전망",
-    "points": [
-      "송전망 계통 연계 대기 지연 심화",
-      "2028년까지 40GW+ 배후 전력망 구축 가능성",
-      "현장 발전(자가발전) 기반 데이터센터 확산"
-    ],
     "entities": [
       "Microsoft",
       "Google"
@@ -3889,11 +3869,6 @@
     "title_ko": "중국 CXMT, 기존 DRAM 업체에 도전 — IPO·공정 추격",
     "category": "mem",
     "takeaway": "중국 CXMT의 IPO와 공정 기술 개발로 기존 글로벌 DRAM에 도전",
-    "points": [
-      "CXMT 기업공개(IPO) 추진 및 투자 확대",
-      "DRAM 미세 공정 추격과 생산 능력 증설",
-      "기존 삼성·SK하이닉스·마이크론에 미칠 영향"
-    ],
     "entities": [
       "CXMT"
     ]

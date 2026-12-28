@@ -273,6 +273,20 @@
       color: #cbd5e1;
     }
 
+    /* 핵심 문장 하이라이트: 40% 밝기의 노란색 (ee-tech-summary 스킬 기준) */
+    mark.hl {
+      background: rgba(250, 204, 21, 0.40);
+      color: inherit;
+      padding: 1px 4px;
+      border-radius: 4px;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+    html.dark mark.hl {
+      background: rgba(250, 204, 21, 0.40);
+      color: #fefce8;
+    }
+
     /* 3) 우측 상세 패널 */
     .detail { padding: 36px 48px 80px; }
     .detail .inner { max-width: 880px; margin: 0 auto; }
@@ -429,7 +443,7 @@
     <span id="toastMsg">복사되었습니다.</span>
   </div>
   <!-- 파이프라인 산출 데이터 (scripts/build_data.py → assets/data.js, window.POSTS) -->
-  <script src="assets/data.js?v=20261227_150358"></script>
+  <script src="assets/data.js?v=20261227_153627"></script>
   <script>
     /* 데이터: assets/data.js 의 window.POSTS (scripts/build_data.py 가 생성) */
     const POSTS = Array.isArray(window.POSTS) ? window.POSTS : [];
@@ -844,7 +858,7 @@
       if (!q) return true;
       return a.title.toLowerCase().includes(q) ||
         (a.titleEn || '').toLowerCase().includes(q) ||
-        a.summary.toLowerCase().includes(q) ||
+        a.summary.replace(/==/g, '').toLowerCase().includes(q) ||
         a.slug.toLowerCase().includes(q) ||
         a.insights.some(i => i.toLowerCase().includes(q)) ||
         a.tags.some(t => t.toLowerCase().includes(q));
@@ -983,9 +997,9 @@
 
       document.getElementById('modalInsightEvidence').textContent = EVIDENCE_LABELS[article.evidence];
       document.getElementById('modalInsightBox').classList.toggle('hidden', !article.insights.length);
-      document.getElementById('modalExecutiveSummary').textContent = article.summary;
+      document.getElementById('modalExecutiveSummary').innerHTML = escHl(article.summary);
 
-      document.getElementById('modalConclusion').textContent = article.conclusion;
+      document.getElementById('modalConclusion').innerHTML = escHl(article.conclusion);
       document.getElementById('modalConclusionBox').classList.toggle('hidden', !article.conclusion);
       document.getElementById('modalUrlText').textContent = article.rawUrl;
       document.getElementById('modalExternalLink').href = article.rawUrl;
@@ -1010,6 +1024,7 @@
     const DETAIL_CACHE = {};
     const esc = (v) => String(v == null ? '' : v)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const escHl = (v) => esc(v).replace(/==([^=\n]+)==/g, '<mark class="hl">$1</mark>');
 
     /* 상세 데이터 로더: <script>로 읽어 file://에서도 동작 (assets/summaries/<slug>.js -> window.POST_DETAIL[slug]) */
     function fetchDetail(slug) {
@@ -1080,7 +1095,7 @@
             <i data-lucide="sparkles" class="w-6 h-6 shrink-0 text-emerald-600 dark:text-emerald-400"></i>
             <span>Executive Summary</span>
           </div>
-          <p class="article-p-justified">${esc(fullSummaryText)}</p>
+          <p class="article-p-justified">${escHl(fullSummaryText)}</p>
         </div>`;
       }
 
@@ -1109,7 +1124,7 @@
 
         h += `<div class="space-y-5">` + groupedInsights.map(g => {
           const tagBadge = g.tag ? `<span class="inline-block px-2.5 py-0.5 rounded text-xs font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 mr-2 align-middle">${esc(g.tag)}</span>` : '';
-          const descHtml = g.desc ? `<p class="article-p-justified pl-0.5" style="font-size: 17px; line-height: 1.75; text-align: justify; word-break: keep-all; letter-spacing: -0.015em; margin: 0;">${esc(g.desc)}</p>` : '';
+          const descHtml = g.desc ? `<p class="article-p-justified pl-0.5" style="font-size: 17px; line-height: 1.75; text-align: justify; word-break: keep-all; letter-spacing: -0.015em; margin: 0;">${escHl(g.desc)}</p>` : '';
           
           return `<div>
             <h4 class="text-lg font-bold text-slate-900 dark:text-white leading-snug tracking-tight mb-1.5">
@@ -1134,7 +1149,7 @@
               ${esc(t.title)}
             </h4>
             <p class="article-p-justified pl-0.5" style="font-size: 17px; line-height: 1.75; text-align: justify; word-break: keep-all; letter-spacing: -0.015em; margin: 0;">
-              ${esc(topicParagraph)}
+              ${escHl(topicParagraph)}
             </p>
           </div>`;
         }).join('') + `</div>`;
@@ -1145,7 +1160,7 @@
         h += `<h3 class="article-sec-h"><i data-lucide="microscope" class="w-6 h-6 shrink-0 text-purple-500"></i><span>Technical Perspectives</span></h3>`;
         h += `<div class="space-y-4">` + d.views.filter(it => it.text).map(it =>
           `<p class="article-p-justified pl-3 border-l-2 border-purple-400 dark:border-purple-600">
-            ${esc(it.text)}
+            ${escHl(it.text)}
           </p>`).join('') + `</div>`;
       }
 
@@ -1167,7 +1182,7 @@
             <i data-lucide="compass" class="w-6 h-6 shrink-0 text-purple-600 dark:text-purple-400"></i>
             <span>Conclusion</span>
           </div>
-          <p class="article-p-justified">${esc(fullConclusionText)}</p>
+          <p class="article-p-justified">${escHl(fullConclusionText)}</p>
         </div>`;
       }
 
@@ -1181,7 +1196,7 @@
           <ol class="space-y-2">` +
             d.limits.map((x, i) => `<li class="article-p-justified flex items-start gap-2.5">
               <span class="font-bold text-amber-700 dark:text-amber-400 shrink-0">${i + 1}.</span>
-              <span>${esc(x)}</span>
+              <span>${escHl(x)}</span>
             </li>`).join('') + `</ol>
         </div>`;
       }
@@ -1192,7 +1207,7 @@
         h += `<ul class="space-y-3">` +
           d.todos.map(t => `<li class="article-p-justified flex items-center gap-3">
             <i data-lucide="${t.done ? 'check-square' : 'square'}" class="w-5 h-5 shrink-0 ${t.done ? 'text-emerald-500' : 'text-slate-400'}"></i>
-            <span>${esc(t.text)}</span>
+            <span>${escHl(t.text)}</span>
           </li>`).join('') + `</ul>`;
       }
 
@@ -1362,7 +1377,14 @@
       .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '')
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     const wRun = (t, rpr) => `<w:r>${rpr ? `<w:rPr>${rpr}</w:rPr>` : ''}<w:t xml:space="preserve">${xesc(t)}</w:t></w:r>`;
-    const wPara = (t, ppr, rpr) => `<w:p>${ppr ? `<w:pPr>${ppr}</w:pPr>` : ''}${wRun(t, rpr)}</w:p>`;
+    const wRuns = (t, rpr) => String(t == null ? '' : t)
+      .split(/(==[^=\n]+==)/g)
+      .filter(Boolean)
+      .map(seg => (seg.startsWith('==') && seg.endsWith('==') && seg.length > 4)
+        ? wRun(seg.slice(2, -2), (rpr || '') + '<w:highlight w:val="yellow"/>')
+        : wRun(seg, rpr))
+      .join('');
+    const wPara = (t, ppr, rpr) => `<w:p>${ppr ? `<w:pPr>${ppr}</w:pPr>` : ''}${wRuns(t, rpr)}</w:p>`;
 
     function wTable(head, rows) {
       const cell = (t, hdr) => `<w:tc><w:tcPr>${hdr ? '<w:shd w:val="clear" w:color="auto" w:fill="E2E8F0"/>' : ''}</w:tcPr>`

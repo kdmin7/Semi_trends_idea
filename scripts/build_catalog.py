@@ -153,7 +153,7 @@ def parse_one_line_summary(content: str) -> str:
     # Clean leading bullets, colon labels, and bold markers
     cleaned = re.sub(r"^[-*\s]+", "", raw)
     cleaned = re.sub(r"^(?:\*{0,2})[^:*]+?(?:\*{0,2})\s*[:：]\s*", "", cleaned)
-    cleaned = cleaned.replace("**", "").strip()
+    cleaned = cleaned.replace("**", "").replace("==", "").strip()
     return cleaned if cleaned else "SemiAnalysis 상세 인텔리전스 분석."
 
 def parse_key_insights(content: str) -> list[str]:

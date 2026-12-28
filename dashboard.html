@@ -1113,6 +1113,20 @@
       color: var(--sub);
     }
 
+    /* 핵심 문장 하이라이트: 40% 밝기의 노란색 (ee-tech-summary 스킬 기준) */
+    mark.hl {
+      background: rgba(250, 204, 21, 0.40);
+      color: inherit;
+      padding: 1px 4px;
+      border-radius: 4px;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+    html.dark mark.hl {
+      background: rgba(250, 204, 21, 0.40);
+      color: #fefce8;
+    }
+
     .drawer-list {
       margin: 0;
       padding: 0;
@@ -1423,8 +1437,8 @@
   <div class="toast" id="toast">복사되었습니다.</div>
 
   <!-- Live Pipeline Data (file:// & http:// 모두 완벽 동작) -->
-  <script src="assets/data.js?v=20261227_150358"></script>
-  <script src="assets/dashboard_meta.js?v=20261227_150358"></script>
+  <script src="assets/data.js?v=20261227_153627"></script>
+  <script src="assets/dashboard_meta.js?v=20261227_153627"></script>
 
   <script>
     /* ==========================================================================
@@ -1497,6 +1511,10 @@
     function esc(v) {
       return String(v == null ? '' : v)
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function escHl(v) {
+      return esc(v).replace(/==([^=\n]+)==/g, '<mark class="hl">$1</mark>');
     }
 
     function cleanExcerpt(raw) {
@@ -1781,7 +1799,7 @@
           if (!inTags && !inText) return false;
         }
         if (q) {
-          const hay = (a.title + ' ' + a.titleEn + ' ' + a.summary + ' ' + a.takeaway + ' ' + a.slug + ' ' + a.tags.join(' ')).toLowerCase();
+          const hay = (a.title + ' ' + a.titleEn + ' ' + a.summary.replace(/==/g, '') + ' ' + a.takeaway.replace(/==/g, '') + ' ' + a.slug + ' ' + a.tags.join(' ')).toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -1863,7 +1881,7 @@
             <h3 class="rc-title" onclick="openDrawer('${esc(a.slug)}')">${esc(a.title)}</h3>
             ${a.titleEn ? `<p class="rc-title-en">${esc(a.titleEn)}</p>` : ''}
 
-            <p class="rc-summary">${esc(a.excerpt)}</p>
+            <p class="rc-summary">${escHl(a.excerpt)}</p>
 
             ${tagHtml ? `<div class="rc-tags">${tagHtml}</div>` : ''}
 
@@ -1963,7 +1981,7 @@
       html += `
         <div class="drawer-sec" style="margin-top:0;">
           <h4><i data-lucide="sparkles" style="width:14px;height:14px;color:var(--accent);"></i> Executive Summary</h4>
-          <div class="drawer-callout">${esc(summaryText)}</div>
+          <div class="drawer-callout">${escHl(summaryText)}</div>
         </div>
       `;
 
@@ -1987,7 +2005,7 @@
             <div class="drawer-sec">
               <h4><i data-lucide="lightbulb" style="width:14px;height:14px;color:#f59e0b;"></i> Key Insights</h4>
               <ul class="drawer-list">
-                ${grouped.map(g => `<li><strong>${g.tag ? `[${esc(g.tag)}] ` : ''}${esc(g.title)}</strong>${esc(g.desc)}</li>`).join('')}
+                ${grouped.map(g => `<li><strong>${g.tag ? `[${esc(g.tag)}] ` : ''}${esc(g.title)}</strong>${escHl(g.desc)}</li>`).join('')}
               </ul>
             </div>
           `;
@@ -1996,7 +2014,7 @@
         html += `
           <div class="drawer-sec">
             <h4><i data-lucide="lightbulb" style="width:14px;height:14px;color:#f59e0b;"></i> 핵심 포인트</h4>
-            <ul class="drawer-list">${a.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+            <ul class="drawer-list">${a.points.map(p => `<li>${escHl(p)}</li>`).join('')}</ul>
           </div>
         `;
       }
@@ -2022,7 +2040,7 @@
         html += `
           <div class="drawer-sec">
             <h4><i data-lucide="compass" style="width:14px;height:14px;color:#7c3aed;"></i> Conclusion & 시사점</h4>
-            <div class="drawer-list"><li>${esc(conclusionText)}</li></div>
+            <div class="drawer-list"><li>${escHl(conclusionText)}</li></div>
           </div>
         `;
       }

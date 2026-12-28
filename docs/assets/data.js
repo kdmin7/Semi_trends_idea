@@ -2,7 +2,7 @@
 window.POSTS = [
   {
     "title": "의회는 중국과의 전쟁으로 몽유병처럼 걸어 들어가고 있다",
-    "summary": "미국 의회가 초당적 합의로 통과시킨 S. 6088(2026년 수출통제 현대화법)은 단순한 기술 규제를 넘어 중국 반도체 제조 및 AI 생태계의 '유지보수'까지 차단하는 역대 최대 규모의 에스컬레이션임.\n배경: 기존 상무부(BIS)의 행정 명령을 법제화하고, 원격 접속(Remote Access) 및 모델 증류(Distillation) 등 기존 우회 경로를 원천 봉쇄함.\n핵심 팩트: MATCH Act를 통해 ASML DUVi 장비의 대중국 수출뿐 아니라 '서비스(유지보수)'까지 라이선스 대상으로 지정함. 현재 중국 내 343대의 DUVi 장비가 가동 중임.\n영향도: ASML의 대중국 매출 비중(2024년 장비 판매의 41%)에 타격이 불가피하며, 중국 내 GPU 클라우드 사업자(Aolani, ZData 등)는 자산 매각 압박에 직면함.\n단서: 중국은 희토류, 자석 등 원자재 보복 카드를 보유하고 있으며, 미국 BIS는 늘어난 규제 업무를 수행할 예산과 인력이 절대적으로 부족한 상태임.",
+    "summary": "결론: 미국 의회가 2026년 12월 20~21일 만장일치(상원 만장일치, 하원 331-0)로 통과시킨 S. 6088(Export Controls Modernization Act of 2026)은 중국 내 기존 가동 중인 DUVi 장비 343대의 유지보수·부품 공급까지 미국 수출 허가제로 묶고(MATCH Act), 해외 클라우드 원격 접속(Super RASA)과 모델 증류(BLADE Act)를 법률로 금지하는 조치임. 원문은 미국이 AI 4대 요소(칩·팹·모델·데이터)에서 이미 우위를 유지 중인 상황에서 동맹국 대상 150일 최후통첩과 소급적 유지보수 차단이 중국의 희토류·핵심 원자재 보복과 지정학적 충돌 위험을 높인다고 평가함.\n근거:\n조건·한계: 본 정리는 유료 미리보기 기반이며 본문 내 SemiAnalysis GDPx·ChipBook·WFE Model·Accelerator & HBM Model·AI Cloud & TCO Model 차트 및 법안 원문 스크린샷 이미지는 판독하지 못함. Nvidia-Huawei 격차(출하량 6.9배, 매출 19.2배, 시스템 전력 9.0배, FLOPs 62.2배)는 SemiAnalysis 모델링 수치이며 InferenceX 기준 토큰 처리량 비교 데이터는 Huawei 측 데이터 부재로 미기재됨. Who Is Most Exposed? 이하 WFE 업체별 매출 영향은 페이월로 누락됨.",
     "url": "https://newsletter.semianalysis.com/p/congress-is-sleepwalking-into-war",
     "source": "https://newsletter.semianalysis.com",
     "detected_at": "2026-12-25T02:35:39.215642+00:00",
@@ -11,16 +11,16 @@ window.POSTS = [
     "published_at": "2026-12-23T14:03:11.199Z",
     "feed_summary": "# [SemiAnalysis 분석] 의회는 중국과의 전쟁으로 몽유병처럼 걸어 들어가고 있다\n\n| 항목 | 내용 |\n|---|---|\n| 발행일 | 2026-12-23 |\n| 출처 | SemiAnalysis (newsletter.semianalysis.com) |\n| 저자 | Dylan Patel, Daniel Nishball, Jordan Nanos, Chaim Eisenberg |\n| 수집 범위 | 유료 미리보기(일부) (MATCH, BLADE, Super RASA 법안 분석 및 WFE 시장 영향 중심) |\n| 정리 관점 | 반도",
     "points": [
-      "[비즈니스] MATCH Act: 장비 판매를 넘어 '서비스 라이선스'로 목줄 죄기",
-      "[시장] 중국의 선제적 재고 축적(Stockpiling)과 국산화 가속",
-      "[소프트웨어] BLADE Act: AI 모델 지적재산권 보호의 법제화"
+      "[정책·WFE] MATCH Act의 기존 장비 유지보수 차단이 중국 국산 장비 학습을 가속할 역설",
+      "[인프라·클라우드] Super RASA와 Entity List 지정에 따른 동남아 GPU 클러스터의 부채·정비 동결",
+      "[집행·보복] BIS 집행 인력 한계와 중국의 대칭·비대칭 보복 리스크"
     ],
-    "takeaway": "반도체 기업: ASML, TEL, Kokusai 등 장비사는 대중국 서비스 매출 감소에 대비한 포트폴리오 재편 필요.\n클라우드 사업자: 동남아시아 내 중국 자본 클라우드는 자산 매각(Fire sale)을 검토해야 하며, 서구권 사업자는 이 물량을 저가 매수할 기회임.\n메모리 기업: CXMT, YMTC의 장비 유지보수 차단은 DDR5, HBM3e 등 선단 공정 메모리 공급량에 변수로 작용할 것임.\n판단을 바꿀 조건: 중국이 2027년 내에 ASML 1980i 수준의 오버레이 정밀도를 가진 국산 DUV 장비를 양산(수율 50% 이상)하는 데 성공할 경우.",
+    "takeaway": "WFE 장비사 (ASML, TEL, Kokusai 등): MATCH Act 발효 전 150일간 중국의 선행 비축 주문이 이어지겠으나, 이후 신규 장비 거부 추정 및 기존 장비 343대+ 유지보수 허가제 적용 시 2027년 중반 이후 대중 매출·고마진 서비스 매출 타격이 불가피함. 특히 2024년 대비 +40% 성장한 일본 증착 장비군(TEL, Kokusai) 노출도 점검 필요.\n중국 파운드리·메모리 (SMIC, CXMT, YMTC, Hua Hong): 1980i 위주의 기존 장비는 비축 부품·현지 인력으로 단기 가동 유지가 가능하나, CXMT 보유 2100i 6대 등 최선단 장비의 서비스 차단 시 HBM3e·5nm급 수율 확보에 차질 발생. 국산 DUVi(Aishengna)는 2026년 5대·2027년 최대 20대 목표이나 광학·처리량 한계로 단기 대체 불가.\n동남아 네오클라우드 및 대주단 (Aolani, ZData, Aperia, Megaspeed, DBS 등): 2027년 2월 17일 시한 및 Entity List 등재로 중국 고객 매출과 장비 정비·리파이낸싱이 동시 차단됨. 적법 반입 증빙이 가능한 GB300 등 최신 랙의 비등재 서구권 매각 압력이 커짐.\n미국 AI 랩·하이퍼스케일러·데이터센터 공급망: BLADE Act와 Super RASA로 중국의 증류·우회 연산 접근은 위축되나, 중국의 희토류·자석·핵심 부품 보복 시 미국 AI 인프라 증설 리드타임과 원가 상승 리스크에 직면함.\n판단을 바꿀 조건: 대통령의 S. 6088 거부권 행사, BIS가 기존 DUVi(특히 1980i 이하) 유지보수 허가를 광범위하게 승인하고 네덜란드·일본과 150일 내 타협안을 도출하거나, 중국이 희토류·핵심 소재 수출 통제 없이 상징적 대응에 그치는 경우 보복 확산 판단을 수정함.",
     "has_detail": true
   },
   {
     "title": "China’s West Texas: Inside Inner Mongolia’s 34GW Datacenter Market",
-    "summary": "원문은 내몽골이 저렴한 전력과 냉각 환경으로 34GW 규모의 AI 데이터센터 파이프라인을 구축 중이나, 발전 총량 부족이 아닌 파크 인입 변전소·배전망 및 토지 쿼터 병목으로 인해 2027년 심각한 공급 정체가 발생할 것으로 판단함.\n배경: 북경 인근(300~400km) 저지연(편도 2.1ms) 입지, 독자 전력망(Mengxi grid), 저렴한 전기 요금($0.055/kWh), 자연 냉각 기후를 바탕으로 우란차부(Ulanqab)와 호링거(Horinger)가 중국 최대 AI 데이터센터 허브로 부상함.\n핵심 팩트: 내몽골의 데이터센터 약정 용량(Committed)은 ~34GW(우란차부 ~25GW, 호링거 9GW 초과)에 달하며, 가동(Live/Built) 용량은 ~4GW, 건설 중 ~4GW, 일정 확정 ~7GW 규모임. 우란차부 랙 가동률은 65% 이상 유지 중이며 내재 부하율(Implied load ratio)은 2026년 8월 약 80%까지 상승함.\n영향도: 알리바바(Zhenwu M890), 화웨이(Ascend 950 SuperPoD), 차이나텔레콤(Ascend 950DT 1만 개 클러스터) 등 중국 국산 AI 가속기 기반 초대형 클러스터의 핵심 물리적 인프라로 안착함.\n단서(병목): 우란차부는 데이터센터 전력 소비 급증(전년 대비 +84%)으로 2025년부터 순전력 수입 지역으로 전환됨. 발전 용량 자체는 풍부하나 파크 인입 단 변전소 부족 및 토지 쿼터 제한으로 인해 2027년 실제 가동 전력 여유가 극도로 타이트해질 전망임.",
+    "summary": "결론: 내몽골(Ulanqab·Horinger 양대 허브)의 데이터센터 투자 약정(committed) 용량은 2026년 11월 기준 약 34GW(Ulanqab ~25GW, Horinger ＞9GW)로 기존 최대 인용치(12.5GW)를 크게 상회하나, 실제 인도 완료(delivered)는 약 4GW 수준이며 단지 인입 변전소 포화와 토지 쿼터 제약으로 2027년 전력 수급 병목이 예상됨.\n근거:\n조건·한계: 34GW는 토지·건축 허가·전력 쿼터 심사 전 단계인 투자 의향서(investment agreement) 기준 합계이며, 2026~2028년 가동 용량 3배 확대는 SemiAnalysis China Datacenter Model 전망치임. 본문 내 11개 지도·차트 이미지는 판독하지 못함. Abundant, but not frictionless 이하 유료 구간(전력 도달량 추정·토지 쿼터·용수 제약)은 누락됨.",
     "url": "https://newsletter.semianalysis.com/p/chinas-west-texas-inside-inner-mongolias",
     "source": "https://newsletter.semianalysis.com",
     "detected_at": "2026-12-20T08:08:02.760729+00:00",
@@ -29,16 +29,16 @@ window.POSTS = [
     "published_at": "2026-12-20T05:34:35.127Z",
     "feed_summary": "# [SemiAnalysis 분석] China’s West Texas: Inside Inner Mongolia’s 34GW Datacenter Market\n\n| 항목 | 내용 |\n|---|---|\n| 발행일 | 2026-12-20 |\n| 출처 | SemiAnalysis (https://newsletter.semianalysis.com/p/chinas-west-texas-inside-inner-mongolias) |\n| 저자 | Everlyn Tan, Xiaopeng Laoban, Jeremie Eliahou Ontiveros, Dy",
     "points": [
-      "[시장] 34GW 파이프라인 형성 및 2026-2028 가동 용량 3배 급증 전망",
-      "[인프라] ERCOT형 독립 전력망(Mengxi) 기반 원가 우위와 송배전 인입 병목의 충돌",
-      "[아키텍처] 국산 AI 슈퍼노드 및 고밀도 액체 냉각 실전 배치 가속화"
+      "[인프라·전력] 발전 과잉 지역에서도 발생하는 '단지 인입 변전소' 라스트마일 병목",
+      "[시장·수요] 실가동 AI 허브 전환과 국산 가속기 집적",
+      "[열관리·환경] 저수량·저기온 기후가 만든 공랭 중심 설계와 발전 구조"
     ],
-    "takeaway": "중국 클라우드·빅테크(바이트댄스, 알리바바, 화웨이 등): 북경 인근 최적의 TCO($0.055/kWh, 저지연)를 확보한 내몽골을 제1·제2 데이터센터 거점으로 확정하고 수백 MW~GW급 투자를 집행 중임. 다만 2027년 변전 인입 병목에 대비해 자체 SGLS(원-망-부하-스토리지) 확보가 단기 납기 준수의 핵심 변수가 됨.\n국산 반도체·서버 생태계(화웨이 Ascend 등): 미국 제재 속에서 대규모 클러스터(10,000개 이상)를 실증·구동하는 메인 테스트베드로 내몽골 허브를 활용하고 있으며, 랙당 전력 한계를 풀기 위한 3D 적층형 설계 도입이 확인됨.\n글로벌 코로케이션 사업자(GDS, VNET, Chindata 등): 1선 도시 진입 규제를 피해 내몽골 외곽(상두현, 차유중기 등)으로 대형 파이프라인(GW급)을 확장 중이나, 토지 쿼터 규제와 전력 인입 지연에 따른 CAPEX 회수 기간 장기화 리스크를 관리해야 함.\n판단을 바꿀 조건: 2027년까지 계획된 내몽골 에너지 그룹의 3GVA 전용 배전망(DDG) 및 파크 레벨 변전소 준공이 6개월 이상 추가 지연되거나, 중국 정부의 환경/토지 쿼터 강화로 신규 전력망 승인이 취소될 경우 2026-2028년 3배 가동 용량 확대 전망은 대폭 하향 조정되어야 함.",
+    "takeaway": "중국 하이퍼스케일러·AI 랩 (ByteDance, Alibaba, Huawei, Kuaishou 등): 저가 전력($0.055/kWh), 프리쿨링(PUE ＜1.2), 2.1 ms 광지연 입지 확보에 성공했으나, 2027년 단지 변전소 병목 구간을 넘기 위해 자체 SGLS·외곽 신규 부지 및 선점 코로케이션 임차 병행이 필수임.\n코로케이션·통신 사업자 (VNET, Centrin Data, ZDATA, GDS, Chindata, China Telecom, China Mobile): Chahar 핵심 구역과 인입 전력을 이미 확보한 사업자는 2027년 공급 타이트 구간의 단가 수혜가 예상되며, Chayou Middle Banner·Shangdu 등 외곽 GW급 개발사는 2028년 이후 송배전망 적기 연계 여부가 ROI를 좌우함.\n중국 전력·변전·냉각 장비 공급망: 2027년 단지 인입 변전소 증설, DDG(총 6GVA) 배전망, 고밀도 액랭 및 저수량 대응 건식·폐루프 냉각 설비 수요가 집중됨.\n국산 AI 가속기 생태계 (Huawei Ascend, Alibaba Zhenwu 등): 2026년 Ulanqab·Horinger 실가동률 반등과 만(10,000~20,000) 단위 국산 클러스터 배치는 전력·부지 확보가 국산 칩 확산의 병목이 아님을 보여주며, 오히려 칩 공급량과 변전소 인입 속도가 동시 제약 요인임.\n판단을 바꿀 조건: 내몽골에너지그룹의 DDG(각 3GVA) 및 단지 소규모 변전소 증설이 2027년 초로 앞당겨지거나, 반대로 미국 수출통제 강화로 중국 국산 AI 가속기 공급이 정체되어 2027년 Ulanqab·Horinger 가동률이 65% 이하로 재하락하는 경우 2027년 전력 수급 타이트 판단을 수정함.",
     "has_detail": true
   },
   {
     "title": "Ingot We Trust: Musk’s Moves Towards U.S. Solar Supremacy",
-    "summary": "일론 머스크의 기업들(Tesla, SpaceX)이 미국 내 100GW 규모의 태양광 수직 계열화(잉곳-웨이퍼-셀)를 위해 중국산 장비를 대량 선취매하며 텍사스에 거대 팹 건설을 강행 중임.\n핵심 팩트: 2026년 7~10월 사이 중국의 대미 잉곳 성장 장치(Crystal Puller) 수출이 2,102대로 폭증(전 세계 수출량의 94%). 이는 Tesla의 10GW/yr 규모 텍사스 라인용 장비 발주 데이터와 일치함.\n배경: 미·중 무역 규제(중국의 기술 수출 통제) 및 미국 세제 혜택(48D 투자 세액 공제)의 일몰 시한(2026년 말) 전 장비 확보와 건설 착공이 필수적인 상황임.\n영향도: SpaceX는 우주용 HJT(이질접합) 셀을, Tesla는 지상용 TOPCon 또는 HJT 셀을 생산할 것으로 보이며, 이는 기존 대만/중국 공급망 의존도를 낮추고 미국 내 에너지/우주 인프라 자급률을 높이는 결과로 연결됨.\n단서: 텍사스 주지사 교체(민주당 당선)에 따른 세제 혜택 불확실성과 전력/용수 확보 병목이 실제 양산 시점의 변수임.",
+    "summary": "결론: 중국 해관 데이터(ChipBook)상 2026년 7~10월 4개월간 미국으로 단결정 실리콘 성장로(crystal puller) 2,102대($624M, 직전 18개월 15대·$2.1M 대비 급증)와 스퀘어링 그라인더 86대($68M), 와이어 쏘 507대($157M)가 동시 선적되었으며, 원문은 이를 Tesla·SpaceX의 미국 내 각각 100 GW/년 태양광 수직계열화 프로젝트(Fort Bend $10.1B, Nueces $3.108B, Bastrop 10 GW 셀 팹)를 위한 선행 장비 확보로 분석함.\n근거:\n조건·한계: 해관 데이터에 최종 수하인(consignee)이 없어 매수자(Musk-linked, 주로 Tesla)는 소송·언론·채용공고 기반 추론임. 우주 방사선 잔존 출력 수치는 예측이 아닌 시나리오 기반 1차 원리 시뮬레이션이며 실제 궤도 시험(Caltech SSPD-1) 대비 낙관적임. 본문 내 차트·위성사진·도표 이미지는 판독하지 못했고, 28 GW 베이스 케이스 도출 근거가 담긴 What 2,102 Pullers Buy: Capacity and Land 이하 유료 구간은 누락됨.",
     "url": "https://newsletter.semianalysis.com/p/ingot-we-trust-musks-moves-towards",
     "source": "https://newsletter.semianalysis.com",
     "detected_at": "2026-12-19T13:55:46.370779+00:00",
@@ -47,16 +47,16 @@ window.POSTS = [
     "published_at": "2026-12-17T15:05:16.876Z",
     "feed_summary": "# [SemiAnalysis 분석] Ingot We Trust: Musk’s Moves Towards U.S. Solar Supremacy\n\n| 항목 | 내용 |\n|---|---|\n| 발행일 | 2026-12-17 |\n| 출처 | SemiAnalysis (newsletter.semianalysis.com) |\n| 저자 | Chaim Eisenberg, Robert Boswall, Wega Chu 외 2명 |\n| 수집 범위 | 유료 미리보기(일부) (본문 하단 \"What 2,102 Pullers Buy\" 이후 유료 차단) |\n| 정리",
     "points": [
-      "[시장] 중국산 장비의 기습적 대량 수입과 규제 회피",
-      "[아키텍처] SpaceX(우주)와 Tesla(지상)의 기술 분화",
-      "[비즈니스] 48D 및 45X 세액 공제를 향한 '머스크 타임'"
+      "[공급망·세제] Section 48D 마감과 대중·대미 규제 클록이 촉발한 '선(先)장비 반입·후(後)공장 건설'",
+      "[기술·아키텍처] SpaceX(p-type HJT)와 Tesla(n-type HJT vs TOPCon)의 웨이퍼·셀 분기",
+      "[인프라·정책] ERCOT 전력·지하수 인허가와 텍사스 주지사 교체에 따른 실행 리스크"
     ],
-    "takeaway": "반도체/장비 기업: 중국 장비사(Jingsheng 등)는 대규모 수주에 성공했으나, 향후 미·중 규제 강화로 추가 수출이 제한될 리스크가 큼.\n클라우드/서비스 사업자: 머스크의 100GW 태양광 확보는 향후 AI 데이터센터용 전력 자급자족(Behind-the-meter) 경쟁에서 우위를 점하기 위한 포석임.\n메모리/스토리지: 직접적 연관은 적으나, 에너지 인프라 자급화가 컴퓨팅 인프라 CAPEX 여력으로 전이될 수 있음.\n판단을 바꿀 조건: 2027년 1월 텍사스 신임 주지사 취임 후 JETI 세제 혜택 승인 거부 시, 프로젝트 속도 및 규모가 대폭 수정될 수 있음.",
+    "takeaway": "Tesla: 2026년 12월 31일 전 48D 착공 요건 충족과 중국 수출통제 회피를 위해 장비를 선제 확보했으나, 2029년 양산(45X 수령) 및 비중국 80% 원재료 요건 충족을 위해서는 Nueces 폴리실리콘 조기 승인, ERCOT 계통·지하수 허가, 최종 셀 아키텍처(TOPCon vs HJT) 확정이 시급함.\nSpaceX: 독일 Singulus HJT 턴키 라인과 149 MW 자체 가스터빈으로 중국 장비 규제와 ERCOT 지연을 우회했으며, 680~1,000 km 궤도용 무유리 p-type HJT의 박형 수율·UV·방사선 신뢰성 실증이 AI 위성 전력 원가 절감의 핵심 변수임.\n태양광 장비사 (Zhejiang Jingsheng, Gaoce, Maxwell, S.C New Energy, Singulus): 2026년 하반기 중국 성장로·와이어 쏘 업체의 대미 수출이 급증(중국 전체 수출의 88~97%)했으나, 10월 16일 중국 수출통제 초안 발효 시 향후 추가 수주는 독일 Singulus 등 비중국 장비사로 이동할 가능성이 높음.\n기존 미국 태양광 제조사 및 커버글라스 공급사 (Qcells, First Solar, Teledyne): Section 232 하한가(셀 22¢/W·패널 38¢/W)는 미국 내 제조 마진을 방어하나, Musk 계열의 수십 GW급 신규 진입과 SpaceX의 무유리(bare) 궤도 어레이 전환은 장기 공급 과잉 및 우주용 유리 수요 축소 압력으로 작용함.\n판단을 바꿀 조건: 2026년 말까지 Fort Bend 건축·환경 인허가 지연 및 48D 세이프 하버 불인정이 발생하거나, 2027년 1월 취임하는 텍사스 신임 주지사가 JETI 세제 승인을 거부하고 중국이 10월 16일 수출통제 초안을 즉각 전면 시행해 후속 셀·폴리실리콘 장비 반입이 막히는 경우 2029년 양산 시나리오를 철회함.",
     "has_detail": true
   },
   {
     "title": "VLSI 2026: TSMC A16, Intel 18A-P, CFETs and High-NA EUV",
-    "summary": "파운드리 3사의 GAA 공정이 성숙기에 접어들며, 아키텍처 변화보다는 후면 전력 공급(BSPDN)과 DTCO를 통한 성능/면적 최적화 경쟁으로 전환됨.\n배경: TSMC A16, Intel 18A-P, Samsung SF2P 등 차세대 노드 세부 사양 공개.\n핵심 팩트: TSMC는 A16에서 직접 후면 접촉(DBC) 방식을 채택하여 N2P 대비 속도 8~10% 향상, 면적 8~10% 절감을 달성함. Intel은 18A-P에서 기존 PowerVia에 후면 소스 접촉(PowerBoost)을 추가하여 성능을 강화함.\n영향도: BSPDN 도입으로 인해 기존 전면(Frontside) 배선 밀도가 완화되어 라우팅 효율이 개선되나, 열 관리와 ESD 설계의 난이도가 급격히 상승함.\n단서: CFET, High-NA EUV, 3D DRAM 등은 여전히 연구 단계이며, 양산 적용까지는 수율과 비용(High-NA의 높은 가격 등) 병목 해결이 필수적임.",
+    "summary": "결론: VLSI 2026에서 TSMC A16(Q4 2026 양산 예정), Intel 18A-P(리스크 양산 진입), Samsung SF2P는 모두 GAA nanosheet 기반 하프노드 파생 공정으로 수렴했으며, TSMC A16은 DBC 방식의 Super Power Rail(SPR)로 N2P 대비 동일 전압 속도 8~10% 향상·동일 속도 전력 20% 절감(Arm Cortex-A715 서브블록 시뮬레이션) 및 224G PAM-4 수신기 실리콘 실증을 제시함.\n근거:\n조건·한계: 본 문서는 유료 미리보기(일부)로 224G PAM-4 SerDes 이후 유료 구간이 누락됐고, 원문 차트·표 원본 이미지 자체는 미열람 상태이며 이미지 대체 텍스트와 본문 서술에 근거함. 각 파운드리·메모리 발표 수치는 실측(테스트칩·양산 실리콘), 시뮬레이션(코어 서브블록·열기계 해석), 목표치·로드맵이 혼재하며 공정·테스트 구조·비교 기준(예: Samsung SF2P의 SF4 대비 2.6× perf/W는 산출 조건 미기재)이 동일하지 않음.",
     "url": "https://newsletter.semianalysis.com/p/vlsi2026",
     "source": "https://newsletter.semianalysis.com",
     "detected_at": "2026-12-13T06:18:32.906445+00:00",
@@ -65,16 +65,16 @@ window.POSTS = [
     "published_at": "2026-12-10T02:40:53.520Z",
     "feed_summary": "# [SemiAnalysis 분석] VLSI 2026: TSMC A16, Intel 18A-P, CFETs and High-NA EUV\n\n| 항목 | 내용 |\n|---|---|\n| 발행일 | 2026-12-10 |\n| 출처 | SemiAnalysis |\n| 저자 | Afzal Ahmad, Hemanth Ajithkumar, Tanj Bennett 외 2인 |\n| 수집 범위 | 유료 미리보기(일부) (본문 하단 paywall 존재로 인해 전체 내용 중 일부만 수집됨) |\n| 정리 관점 | 반도체·전자·컴퓨팅 시스템 실무자의 읽기 노트",
     "points": [
-      "[시장] BSPDN 방식의 분화: DBC(TSMC) vs PowerVia(Intel)",
-      "[아키텍처] SRAM 스케일링 정체와 보조 회로의 중요성",
-      "[공정] High-NA EUV의 실용성 검증: 스티칭(Stitching)과 공정 단순화"
+      "[공정·파운드리] 후면 전력 공급(BS-PDN) 전략 분화와 설계·패키징 파급",
+      "[노광·배선] High-NA EUV 스티칭과 Subtractive Ru의 20 nm 이하 양산 전환 분기점",
+      "[메모리] 1,000단 NAND의 원가 역행과 HBM4 베이스 다이 패키징 응력 병목"
     ],
-    "takeaway": "반도체 기업(IDM/Foundry): BSPDN은 이제 선택이 아닌 필수임. DBC와 같은 고난도 기술 선점이 향후 HPC/AI 칩 수주 경쟁력을 결정할 것임.\n클라우드·서비스 사업자: A16 및 18A-P 도입으로 동일 전력 예산 내에서 10~20%의 컴퓨팅 밀도 향상을 기대할 수 있으나, 칩 단가 상승에 따른 TCO 계산이 복잡해질 것임.\n메모리 제조사: 3D DRAM과 1000단 NAND는 공정 기술보다는 '웨이퍼 본딩 수율'과 '열 관리'라는 패키징 영역의 문제로 전이됨.\n판단을 바꿀 조건: High-NA EUV의 시간당 처리량(Throughput)이 개선되지 않거나, BSPDN 도입 후 양산 수율이 50%를 하회할 경우 로드맵 지연 가능성 농후함.",
+    "takeaway": "파운드리(TSMC·Intel·Samsung): TSMC는 A16의 DBC·SRAM 내부 후면 전력·224G SerDes 실리콘으로 Q4 2026 양산과 AI/HPC 가격 결정력(P) 및 점유율을 방어함. Intel은 18A-P로 18A 호환성·열 개선·외부 설계 규칙을 보강했으나 224G SerDes와 추가 Vt 확보가 외부 파운드리 가동률(Q) 확대의 관건임. Samsung은 SF2P 고전압 특성·Hyper Cells로 전면 전력 효율을 끌어올렸으나 BS-PDN(SF2Z) 조기 안착 여부가 2 nm 수주 경쟁력을 좌우함.\n노광·장비(ASML·Lam Research·Applied Materials): High-NA EUV 24 nm 스티칭·21 nm 단일 노광 실증과 dry MOR·Ru DME 진전은 A14/A10 세대 장비 CAPEX 가시성을 높이며, Intel 18A-P 신규 본딩층(Applied Materials) 등 BS-PDN 전용 소재·접합 장비 수요가 확대됨.\n메모리(SK Hynix·Samsung·Kioxia): 단기 NAND 비트 원가(마진)는 1,000단 멀티 본딩이 아닌 Kioxia 유사 분할 CTL 등 덱 내 피치 축소가 주도함. DRAM은 4F² VG(SK Hynix BLS·BG)가 3D DRAM 이전 가교 역할을 하며, HBM4에서는 베이스 다이 ELK 응력 대응력이 패키징 수율과 공급 점유율을 결정함.\n고속 인터커넥트·광(Marvell·Ciena·Intel): Marvell의 54.7 dB 224G PAM-4 SerDes는 3 nm 스위치·가속기 구리 링크 경쟁력을 강화하며, Intel 실리콘 포토닉스는 800 Gbps/fiber 기술력에도 외부 고객 부재로 사업화 전환이 시급함.\n판단을 바꿀 조건: Intel 18A/18A-P에서 224G PAM-4 SerDes 실리콘 검증과 대형 외부 AI 고객 테이프아웃이 확인되거나, 18 nm 이하 피치 High-NA+dry MOR 장선(55 mm) 수율이 90% 이상으로 도약하거나, 1,000단 멀티 본딩 NAND의 3단 이상 공유 원가 손익분기점이 제시되면 기존 판단을 수정함.",
     "has_detail": true
   },
   {
     "title": "Is the US Running Out of People to Build Datacenters?",
-    "summary": "미국 내 데이터센터 노동력 부족은 국가적 절대 인력의 부재가 아닌 지역적 이동·배치 및 숙련도(라이선스·경력) 필터링에 기인한 물류 병목임.\n배경: 미국 중요 IT 용량이 2025년 말 39GW에서 2030년 269GW로 급증하며 2028~2029년 전례 없는 건설 파고 직면.\n핵심 팩트: 전통적 공법(현재 관행) 기준 2028년 12월 정점기 현장 기능공 수요는 약 51만 명이며, 전기 기술자는 2028년 11월 기준 16만 명이 필요함.\n영향도: 1MW당 현장 투입 공수가 기존 레거시 공랭식 15k 시간에서 액체냉각 AI 데이터센터 22.4k 시간으로 증가하여, MW당 Capex가 10.3M 달러에서 15.0M 달러로 급증(Capex 증가분의 약 37%인 1.7M 달러가 인건비 기인).\n단서: 모듈러(MEP/All-in-one) 공법 확대, 현장 숙소(캠프) 제공, 견습생(Apprentice) 비율 완화, 유지율 개선 등 복합 대응책을 풀가동할 경우 현재 시장 프리미엄(+142%) 수준 이하로 인력 확보 가능.",
+    "summary": "결론: 미국 내 데이터센터 핵심 IT 용량이 2025년 말 39 GW에서 2030년 269 GW로 확대되는 과정에서 2028년 말 피크 건설 인력 수요는 약 510k명(전기공 11월 피크 ~160k명)에 달하나, 미국 전체 투입 가능 전기공 풀(~260k명)의 61% 수준으로 전국적 절대 인력 부족이 아닌 지역 간 이동·배치 물류 문제임. 임금 인상만으로 대응 시 2028년 말 현장 프리미엄은 2025년 주별 중앙값 대비 +160%(현재 2026년 말 +142% 대비 실질 급여 약 +7% 상승)로 오르나, 모듈화·숙소 캠프·견습생 비율 확대·이탈 방지(full toolbox)를 병행하면 +99%~+131%로 현재 이하로 억제 가능함.\n근거:\n조건·한계: 모든 인력 수급·임금 프리미엄(+142%/+160%/+99~131%)은 SemiAnalysis Datacenter Model 파이프라인(2028년까지 가시성 확보, 주 55시간·연 2,860시간 근무, 2025년 5월 주별 연방 중앙임금 고정 기준) 기반 모델링 결과임. 본문 내 23개 이상의 Industrials Model·Datacenter Model 차트는 판독하지 못함. 주별 달러 건설 원가 및 2027~2028년 주별 Capex/MW 전망은 페이월로 누락됨.",
     "url": "https://newsletter.semianalysis.com/p/is-the-us-running-out-of-people-to",
     "source": "https://newsletter.semianalysis.com",
     "detected_at": "2026-12-13T06:14:49.711389+00:00",
@@ -83,16 +83,16 @@ window.POSTS = [
     "published_at": "2026-12-12T08:22:29.967Z",
     "feed_summary": "# [SemiAnalysis 분석] Is the US Running Out of People to Build Datacenters?\n\n| 항목 | 내용 |\n|---|---|\n| 발행일 | 2026-12-12 |\n| 출처 | SemiAnalysis (https://newsletter.semianalysis.com/p/is-the-us-running-out-of-people-to) |\n| 저자 | Nicolas Bontigui, Jeremie Eliahou Ontiveros, Dylan Patel |\n| 수집 범위 | 유료 미리보기(일",
     "points": [
-      "[비즈니스] AI 데이터센터 Capex 인플레이션의 실체는 하드웨어가 아닌 현장 인건비(+37% 기여)",
-      "[아키텍처] 모듈러 공법(공장 조립화)은 인력 절감이 아니라 '비숙련 가용 인력 풀로의 이전' 전략",
-      "[시장] 희소 자원 애그리게이터 역할을 하는 EPC/설비 하청업체의 구조적 마진 확장"
+      "[인프라·건설] 절대 인력 부족이 아닌 '초지역적(hyper-local) 물류·숙박·공기 압축' 병목",
+      "[아키텍처·제조] 모듈화의 본질은 '현장 면허 전기공(260k명)'에서 '공장 조립공(1.9M명)'으로의 노동력 풀 치환",
+      "[비즈니스·EPC] 희소 자원 애그리게이터인 대형 MEP 시공사의 가격 결정력 확대"
     ],
-    "takeaway": "데이터센터 개발사/클라우드 사업자: 단순 부지 매입과 전력 PPA 확보 외에 '시공 물류(인력 캠프, 조립식 모듈 조달, 도제 양성)' 역량이 공기 단축 및 MW당 170만 달러 수준의 인건비 Capex 방어의 핵심 경쟁력으로 작용함.\nEPC 및 인프라 시공사: Sterling, Comfort Systems 등 전문 하청업체는 희소 노동력 집행 권한을 바탕으로 가격 전가력과 마진 확장을 2028년까지 지속 향유할 전망임.\n파운드리 및 팹 인프라: 2028년 1월 기준 미국 내 반도체 팹 건설 현장에서도 약 8,000명의 고급 전기공이 소요되어 데이터센터 건설 붐과의 인력 유치 경쟁이 심화될 것임.\n판단을 바꿀 조건: 빅테크의 AI 추론/학습 Capex 집행 축소로 2027년 신규 데이터센터 가동 계획(34GW 순증)이 하향 조정되거나, All-in-one 모듈러 채택률이 2028년 30%를 초과하여 현장 공수 소요가 급감하는 데이터가 확인될 경우.",
+    "takeaway": "하이퍼스케일러·AI 네오클라우드: 2027~2028년 인력난으로 사업이 좌초할 가능성은 낮으나, 공기 단축 압박을 임금 인상만으로 풀면 CAPEX/MW 급등을 피할 수 없음. 올인원 프리팹 채택 확대, 전용 숙소 캠프 선투자, 다년 EPC 계약 확보가 필수임.\n대형 MEP·전기 전문 시공사 (Sterling Infrastructure, Comfort Systems, EMCOR): 2028년 피크까지 구조적 가격 결정력과 수주잔고·마진 확장(기존 +60% / +170 bps) 기조가 유지될 전망임.\n모듈러 인프라 장비사 (Vertiv, Nvidia DSX 생태계 등): 현장 전기공 병목을 공장 조립공 풀(1.9M명)로 우회하려는 수요가 올인원 모듈 채택률(2026 ~6% → 2030 ~31%) 상승의 직접적 동인이 됨.\n반도체 팹 건설 프로젝트: 2028년 1월 기준 약 8k명의 숙련 전기공을 데이터센터 현장과 경합해야 하므로 애리조나·오하이오·텍사스 등 중복 클러스터에서 전기 공사 단가 및 일정 리스크 관리가 필요함.\n판단을 바꿀 조건: 올인원 모듈 채택률이 2028년 10% 미만에 정체되고 이민 단속 강화로 외국 출생 건설 인력(2028년 피크의 ~20% 추정)이 급감하거나, 2029년 이후 미국 데이터센터 순증이 연 +40~50% 이상으로 가속하는 경우 '물류 문제이지 구조적 부족이 아니다'라는 판단을 수정함.",
     "has_detail": true
   },
   {
     "title": "The Everything Store Now Sells Annapurna Silicon",
-    "summary": "원문은 Amazon이 Annapurna Labs를 별도 조직(독립 P&L)으로 분리한 뒤 가속기(Trainium3/3SR/4)와 CPU(Graviton5)의 상용(Merchant) 판매에 나서고 있으며, SRAM 기반 Trn3SR 및 PCIe 7 스케일업 아키텍처를 앞세워 Nvidia와 Cerebras를 정조준하고 있다고 평가함.\n배경: 2025년 12월 조직 개편을 통해 Annapurna가 AWS 산하에서 벗어나 CEO 직속(Peter DeSantis 부문)으로 배치되었고, Q3 2026 실적 발표에서 Andy Jassy가 Trainium3의 외부 판매를 공식 확인함.\n핵심 팩트: 패키지당 4GB SRAM을 탑재한 Trn3SR 공개, HBM 기반 프리필 서버와 CXL DDR5 풀(2~4TB/슬레드)을 결합한 디스애그리게이션 디코드 구조 구현, Trainium4의 10배 FP4 연산력 증대 및 PCIe 7/NPO 기반 최대 1,152 노드 스케일업 로드맵 제시.\n영향도: 가속기 조달 원가를 BOM 수준으로 유지하던 Amazon이 상용 마진을 수취하기 시작하면서 경쟁사(Nvidia, Cerebras)의 높은 하드웨어 마진 구조(70%+)를 직접 압박할 잠재력 확보.\n단서: 수집된 텍스트는 유료 미리보기로 후반부 'Graviton 외부 고객 기회' 및 'RNG 네트워크' 세부 분석이 누락되었으며, Trainium4는 테이프아웃 전 단계로 공정 수율 및 NPO 광학 양산 변수가 존재함.",
+    "summary": "결론: Amazon은 Annapurna Labs를 AWS 산하에서 분리해 Andy Jassy 직속 독립 P&L 조직으로 재편하고 2027년 Trainium3의 외부 머천트 판매를 예고한 가운데, Re:Invent 2026에서 4 GB SRAM·약 400 TB/s 대역폭의 저지연 디코드 전용 칩 Trainium3SR(1.1T Ergo 1.0 기준 2,200 tokens/s/user, Trn3 단독 대비 5×, 제조사 주장), FP4 연산 10×·최대 1,152칩 광학 스케일업의 Trainium4, EDA·네트워크 특화 Graviton5 인스턴스(X9gdz·C9gn)를 공개함.\n근거:\n조건·한계: 본 문서는 유료 미리보기(일부)로 Graviton 외부 머천트 기회 및 Amazon RNG 네트워크 분석이 누락됐고, 원문 차트·아키텍처 도면 이미지는 직접 판독하지 못함. Trn3SR의 2,200 tokens/s/user 수치는 컨텍스트 길이·싱글턴/멀티턴 조건이 미기재된 제조사 주장이며, Trainium4의 10× FP4·5× 메모리 대역폭·NL1152는 테이프아웃 전 로드맵·목표치와 저자 추정(실제 HBM4 11 Gbps 기준 약 4.6×)이 혼재함.",
     "url": "https://newsletter.semianalysis.com/p/the-everything-store-now-sells-annapurna",
     "source": "https://newsletter.semianalysis.com",
     "detected_at": "2026-12-05T14:44:57.956918+00:00",
@@ -101,16 +101,16 @@ window.POSTS = [
     "published_at": "2026-12-04T04:01:50.843Z",
     "feed_summary": "# [SemiAnalysis 분석] The Everything Store Now Sells Annapurna Silicon\n\n| 항목 | 내용 |\n|---|---|\n| 발행일 | 2026-12-03 (본문 표기: Dec 03, 2026 / frontmatter: 2026-12-04) |\n| 출처 | SemiAnalysis (https://newsletter.semianalysis.com/p/the-everything-store-now-sells-annapurna) |\n| 저자 | Myron Xie, Afzal Ahmad, Wega ",
     "points": [
-      "[비즈니스] Annapurna 독립 P&L 전환 및 상용 실리콘 시장 진입",
-      "[아키텍처] Trn3SR: 4GB SRAM + CXL DDR5 풀을 활용한 디코드 병목 해소",
-      "[시스템/네트워크] Trainium4 스케일업: 구리 기반 NL144에서 광학(NPO) 기반 NL1152로의 진화"
+      "[아키텍처] Trainium3SR의 N5 MCM + CXL DDR5 풀: HBM·CoWoS 우회와 SRAM 저지연 디코드의 현실화",
+      "[비즈니스] Annapurna의 독립 머천트 실리콘 전환과 Cerebras·Nvidia 마진 압박",
+      "[시스템·네트워크] Trainium4의 하이브리드 플라이오버 복귀와 PCIe 7·NPO 1,152칩 스케일업"
     ],
-    "takeaway": "Amazon (Annapurna): 가속기 및 CPU의 상용 판매를 공식화함으로써 자체 인프라 비용 절감을 넘어 엔비디아가 독점한 외부 AI 가속기 시장의 ASP 및 마진에 하방 압력을 가할 발판을 마련함.\n경쟁 반도체 기업 (Nvidia, Cerebras): Cerebras는 최대 고객 중 하나였던 Amazon이 SRAM 기반 Trn3SR을 자체 개발함에 따라 Bedrock 내 파트너십 축소 위험에 직면함. Nvidia는 초저지연 디코드 시장(Groq LPX) 및 상용 CSP 시장에서 마진율(70%+) 방어 시험대에 오름.\n클라우드·서비스 사업자: 상용 반도체 구매처가 엔비디아 일변도에서 Annapurna 실리콘으로 다변화될 경우 가속기 조달 단가(CAPEX) 절감 협상력이 강화됨.\n인프라 및 부품 생태계 (Astera Labs 등): PCIe 7 전환에 따른 신호 감쇠로 인해 리타이머, 기어박스, CXL 컨트롤러, Si-Fly 케이블 커넥터 등 인터커넥트 고부가 부품 공급사의 P·Q 수혜가 확대됨.\n판단을 바꿀 조건: Trainium4의 테이프아웃 지연으로 NPO 양산 스케줄이 어그러지거나, 상용 시장에 공급된 Trainium3의 소프트웨어 스택(Neuron SDK) 호환성 부재로 외부 고객 확보에 실패하는 데이터가 확인될 경우 상용 실리콘 진출 판단을 재검토함.",
+    "takeaway": "Amazon / Annapurna: 내부 전용 실리콘에서 독립 P&L 기반 머천트 공급사로 전환하며, Trn3·Trn3SR·Trn4·Graviton5 풀스택으로 자체 CAPEX 절감과 신규 외부 매출(P·Q)을 동시 추구함.\n경쟁 가속기·CPU 벤더(Nvidia·Cerebras·AMD): Nvidia는 추론 달러당 성능(Trn3)과 저지연 디코드 TCO(Trn3SR vs Groq LPX 70%+ 마진) 양면에서 가격 압박에 직면함. Cerebras는 AWS 자체 Trn3SR 도입으로 핵심 고객 이탈 리스크가 커짐. AMD는 Turin-HF 대비 X9gdz의 EDA 추격을 받으나 Zen 6 Venice-HF로 단기 성능 우위 회복 가능성이 높음.\n핵심 부품 공급망(Astera Labs·Molex/Samtec·TSMC·메모리): Astera Labs는 Trn3SR(Scorpio PCIe 6 스위치, Leo CXL 컨트롤러)과 Trn4(Aries 7 PCIe 7 리타이머·스위치·기어박스) 모두에서 핵심 수혜를 입음. Molex/Samtec(Si-Fly), M9 CCL/HDI PCB, NPO 광엔진 및 일반 DDR5 서버 DRAM 공급사의 대당 탑재량과 수요가 확대됨.\n판단을 바꿀 조건: Trainium4 테이프아웃 지연 또는 NPO·576레인 PCIe 7 스위치 양산 차질이 발생하거나, 실제 에이전트 멀티턴 워크로드에서 Trn3SR의 DRAM 풀 스왑 병목으로 TCO 우위가 소멸하거나, 외부 머천트 고객 확보가 부진할 경우 기존 판단을 수정함.",
     "has_detail": true
   },
   {
     "title": "No Red Flags: Jensen Is Back, But Things Have Changed",
-    "summary": "미국 정부의 대중국 반도체 규제가 '원격 접속 차단'과 '공급망 법제화' 단계로 진입하며 기존의 우회 경로가 실질적으로 봉쇄되기 시작함.\n배경: 젠슨 황의 의회 증언과 함께 BIS(산업안전국)의 IFR(임시 최종 규칙) 발표로 동남아시아를 통한 GPU 밀수 및 원격 클라우드 우회로 차단.\n핵심 팩트: 2026년 기준 약 1.5GW 이상의 제한 대상 NVIDIA 칩이 중국으로 유입된 것으로 추정되며, 대만-중국 간 서버 수출입 데이터에서 75배의 가치 불일치 발생.\n영향도: 신규 규제로 인해 약 125.8억 달러 규모의 AI 클라우드 비즈니스가 지연 또는 취소되었으며, 중국 하이퍼스케일러의 미국 내 데이터센터 임차 용량은 2029년 4GW에 도달할 전망.\n단서: 중국은 YMTC의 Xtacking 기술 등 메모리 IP 수출 제한과 희토류(갈륨, 게르마늄, 안티몬) 수출 통제로 맞대응 중.",
+    "summary": "결론: Jensen Huang이 Nvidia CEO로 복귀했으나 미국은 11월 19일 발효된 BIS 잠정최종규칙(IFR)으로 200대 이상 GB300급 대(對)중국 원격 접속을 수출 통제에 포함하고 동남아 4개국·브라질을 통제국에 추가했으며, 이에 따라 추적 중인 AI 클라우드 거래 125.8억 달러 이상이 지연·취소되고 미·중 기술 디커플링이 본격화됨.\n근거:\n조건·한계: 본 문서는 유료 미리보기(일부)로 향후 예측 섹션(\"Predictions Going Forward\")이 누락됐고, 원문 내 무역 통계·FLOPs 비중·중국 하이퍼스케일러 미국 CAPEX·DeepSeek DeepInfer(SM100 vs Ascend 950DT) 차트 이미지는 대체 텍스트가 없어 내부 수치를 직접 판독하지 못함. 1.5 GW 유입량·125.8억 달러 지연/취소액·4 GW 해외 임대 전망은 SemiAnalysis 자체 모델 추정치이며, RASA·MATCH 법안은 입법 진행 중인 초안임.",
     "url": "https://newsletter.semianalysis.com/p/no-red-flags-jensen-is-back-but-things",
     "source": "https://newsletter.semianalysis.com",
     "detected_at": "2026-12-05T14:40:53.014982+00:00",
@@ -119,16 +119,16 @@ window.POSTS = [
     "published_at": "2026-12-04T22:19:30.367Z",
     "feed_summary": "# [SemiAnalysis 분석] No Red Flags: Jensen Is Back, But Things Have Changed\n\n| 항목 | 내용 |\n|---|---|\n| 발행일 | 2026-12-04 |\n| 출처 | SemiAnalysis Newsletter |\n| 저자 | Jordan Nanos, Dylan Patel, Simi Sherman 외 5인 |\n| 수집 범위 | 유료 미리보기(일부) (결론 및 향후 예측 구간 유료 결제 필요) |\n| 정리 관점 | 반도체·전자·컴퓨팅 시스템 실무자의 읽기 노트 |\n\n> 읽는 법:",
     "points": [
-      "[시장] GPU 밀수 규모의 가시화와 동남아시아 경로 차단",
-      "[비즈니스] 원격 접속 루프홀(Remote Access Loophole)의 법제화",
-      "[소프트웨어] 중국발 오픈소스 생태계에 대한 의존성 역설"
+      "[시장·규제] BIS IFR 원격 접속 차단과 AI 클라우드·네오클라우드 매출 충격",
+      "[공급망·반도체] MATCH 법안과 중국의 L0~L12·메모리 IP 보복 지렛대",
+      "[소프트웨어·생태계] 서구 GPU 성능의 중국 오픈소스 커널 의존성"
     ],
-    "takeaway": "반도체 기업(NVIDIA/AMD): 단기적으로는 동남아/중국향 매출 타격 불가피. 장기적으로는 중국의 자체 생태계(Huawei Ascend 등) 가속화라는 리스크 직면.\n메모리 기업(삼성/SK하이닉스): 중국 내 팹 운영을 위한 미국 라이선스와 차세대 NAND 생산을 위한 중국 IP 허가 사이에서 샌드위치 압박 심화.\n클라우드 사업자: 미국 내 중국 하이퍼스케일러의 데이터센터 확장이 규제의 새로운 타겟이 될 가능성(AI OVERWATCH 등)에 대비 필요.\n판단을 바꿀 조건: 2027년 1월 중국의 희토류/금속 수출 중단 일시 유예가 종료된 후, 실제 전면 금지 조치가 시행되는지 여부에 따라 공급망 붕괴 속도가 결정될 것임.",
+    "takeaway": "가속기·서버 벤더(Nvidia·AMD·Dell·Supermicro): 동남아 경유 출하 중단(최소 약 110억 달러 규모 노출)과 AI 클라우드 거래 125.8억 달러 지연·취소로 단기 매출(Q) 하방 압력이 발생하며, L0~L12 중국산 부품(NVLink 구리 케이블·광모듈 PCBA·PCB) 보복 시 원가(P)와 리드타임이 동반 상승함.\n네오클라우드·데이터센터 사업자: 동남아 중심 중국 임차인 대상 GPU 임대 사업이 계약 해지·자산 매각·대출 보류 위기에 놓인 반면, 미국 내 추천시스템 예외를 활용한 중국 하이퍼스케일러의 미국 데이터센터 임대는 1 GW 초과로 확대됨.\n메모리 제조사(SK Hynix·Samsung): 미국 VEU 철회(연간 장비 허가 제한, 우시 1b/1c 전환 불가)와 중국의 YMTC Xtacking IP 수출 통제 움직임 사이에 끼여 V10 이후 낸드 로드맵과 중국 팹(한국 낸드 40~45%) 가동 전략에 이중 불확실성이 발생함.\nWFE 장비사(ASML·일본·미국 장비사): MATCH 법안 통과 및 150일 내 동맹국 동조 강제 시 대중국 DUV·TSV·Co 장비 및 제재 팹 서비스 매출(Q)이 구조적으로 축소됨.\n판단을 바꿀 조건: NDAA 최종안에서 RASA가 제외되고 MATCH 입법이 무산되거나, 2027년 1월 10일·27일 전후 미·중 간 광물·WFE·원격 접속 일괄 타결로 BIS IFR이 완화되면 기존 판단을 수정함.",
     "has_detail": true
   },
   {
     "title": "AWS Challenger: Trainium3 Inference and Microarchitecture Deep Dive",
-    "summary": "Trainium3는 NVIDIA GB300 대비 낮은 연산 성능(FP4 기준 17%)에도 불구하고, 최적화된 메모리 대역폭 활용과 낮은 TCO를 통해 추론 Gross Margin에서 우위를 점함.\n배경: 범용 GPU 아키텍처의 한계를 벗어나 ML 워크로드 전용 'Tile' 기반 마이크로아키텍처 설계.\n핵심 팩트: Trainium3는 4.9 TB/s의 HBM 대역폭(GB300의 61%)을 보유하며, TCO는 GB300의 약 30% 수준임.\n영향도: 특정 추론 워크로드(GLM-5.3, 135 tok/s/user)에서 Trainium3의 이익률은 73.5%로 GB300(53%)을 상회함.\n단서: Prefill(연산 집약적) 단계에서는 GB300 대비 지연시간(TTFT)이 길어지는 한계가 명확함.",
+    "summary": "결론: AWS Trainium3(PDS + vLLM)는 에이전트 추론 벤치마크 AgentX(GLM-5.3, FP4)에서 p90 interactivity 135 tok/s/user 기준 73.5% 총이익률을 기록하며 GB300 + SGLang(53%)을 상회했고, TCO 대비 p90 interactivity 파레토 전선 전 구간에서 Vera Rubin을 제외한 모든 경쟁 가속기 대비 우위를 확보함.\n근거:\n조건·한계: 에이전트 추론 지표는 GLM-5.3 FP4 코딩 에이전트 세션 리플레이 실측이며, 총이익률은 OpenRouter 일반 속도(135 tok/s/user), Z.ai 공시 토큰 가격, 60% 플릿 가동률, 3년 임대 가격 모델링 가정 기반임. 마이크로벤치마크는 UBenchX 및 nccom-test 실측(기본 Gen1 스위치 트레이 기준, Trainium3n 절만 Gen2 비교). 본문 그래프·히트맵 이미지와 UltraServer 랙 스케일 토폴로지 이하 유료 구간은 미판독·누락됨.",
     "url": "https://newsletter.semianalysis.com/p/trainium3-inferencex",
     "source": "https://newsletter.semianalysis.com",
     "detected_at": "2026-12-01T14:19:24.018067+00:00",
@@ -137,16 +137,16 @@ window.POSTS = [
     "published_at": "2026-11-27T15:54:59.631Z",
     "feed_summary": "# [SemiAnalysis 분석] AWS Challenger: Trainium3 Inference and Microarchitecture Deep Dive\n\n| 항목 | 내용 |\n|---|---|\n| 발행일 | 2026-11-27 |\n| 출처 | SemiAnalysis Newsletter |\n| 저자 | Kimbo Chen, Bryan Shan, Wenyao Gao 외 5명 |\n| 수집 범위 | 유료 미리보기(일부) (본문 하단 paywall로 인해 UltraServer 랙 스케일 상세 토폴로지 등 일부 누락) |\n| 정리 관점 ",
     "points": [
-      "[아키텍처] 물리 법칙에 충실한 'First Principles' 설계와 DGE의 효율성",
-      "[비즈니스] 'Short King' 전략: HBM 용량보다 TCO 효율 우선",
-      "[소프트웨어] 하드웨어 구조를 반영한 계층적 통신 최적화"
+      "[시장] 저비용 HBM·타일 중심 ASIC의 에이전트 추론 마진 역전",
+      "[아키텍처] 하드웨어 토폴로지에 직결된 PD 분리 배치와 MXFP8 전력 스로틀링 병목",
+      "[네트워크] Gen2 단일 스위치 평면(Trainium3n)의 MoE all-to-all 병목 해소"
     ],
-    "takeaway": "반도체 기업(NVIDIA/AMD): 단순 연산 성능 경쟁보다 메모리 대역폭 활용 효율(MBU)과 전용 DGE 같은 데이터 이동 엔진의 중요성이 커짐.\n클라우드 사업자(AWS): 자사 워크로드에 최적화된 칩으로 NVIDIA 의존도를 낮추고 마진율을 확보하는 전략이 유효함을 증명.\n메모리 업체: 8-Hi/12-Hi 경쟁 속에서도 TCO 효율을 중시하는 4-Hi/8-Hi 수요가 견고할 수 있음을 시사.\n판단을 바꿀 조건: NVIDIA가 Blackwell Ultra 이후 세대에서 TCO를 획기적으로 낮추거나, AWS의 소프트웨어 스택(Neuron SDK)이 대규모 MoE 모델의 복잡도를 감당하지 못할 경우.",
+    "takeaway": "AWS / Annapurna Labs: 자체 ASIC과 vLLM·NKI 소프트웨어 스택 결합이 추론 TCO·마진 경쟁력을 실증함. 다만 MXFP8 풀칩 전력 스로틀링, DGE 간접 접근 미지원, prefill 연산량 열세, 2 MiB 초과 sb2sb 평탄화 개선이 차세대(Trainium4) 및 런타임 최적화 과제임.\nNvidia / AMD: Blackwell(GB300)은 연산·TTFT에서 우위이나, 에이전트 decode 중심 추론 TCO 마진에서 자체 ASIC에 추격당함. Vera Rubin NVL72의 전 구간 방어력과 CUDA 13.4 locality domains 같은 메모리 지역성 최적화가 가격 방어의 핵심임.\n클라우드·AI 서비스 사업자: OpenRouter급 135 tok/s/user 에이전트 추론에서는 144 GB 저용량 HBM + 고MBU ASIC 채택이 총이익률을 20%p 이상 개선할 여지가 있음. 단, 모델 구조(MoE all-to-all 비중)와 TTFT SLA에 맞춰 Gen2(Trainium3n) 선택 여부를 판단해야 함.\n네트워크·스위치 공급망(Astera Labs 등): Gen1(160-lane)에서 Gen2(320-lane Scorpio X × 8 단일 평면) 전환이 MoE all-to-all 대역폭 2.8배 개선으로 직결되어, 고레인 PCIe/스케일업 스위치 수요 확대 근거로 작용함.\n메모리(HBM) 업계: GB300 절반 용량(144 GB)으로 최고 추론 마진을 기록한 결과는 4-Hi·8-Hi 중심 적층 효율화(Short King) 논지를 뒷받침하며, 무리한 고용량 적층보다 대역폭당 원가가 중요해짐을 시사함.\n판단을 바꿀 조건: 유료 구간 또는 타 모델·긴 입력 prefill 중심 AgentX 워크로드에서 Trainium3의 TTFT 열세·전력 스로틀링으로 실효 마진이 GB300 대비 역전되거나, GB300/Rubin의 임대 단가 인하 및 SGLang/TRTLLM 최적화로 TCO 격차가 해소되는 실측 데이터가 공개되면 판단 수정 필요.",
     "has_detail": true
   },
   {
     "title": "Cybersecurity Monday: The COVID Moment Is Here",
-    "summary": "AI 모델의 비약적 성능 향상으로 기존 암호 체계(RSA) 무력화 및 자동화된 공격이 급증하며, 사이버 보안의 '팬데믹' 상황이 도래함.\n배경: Anthropic의 상장 및 규제 대응, RSA-896 인수분해 성공, AI 에이전트 기반의 저비용 해킹 사례 빈번.\n핵심 팩트: 2026년 CVE 발행 건수 107,134건(2025년 49,972건 대비 2배 이상), RSA-2048 및 격자 기반 암호(ML-KEM/DSA) 취약성 논의 확산.\n영향도: 프론티어 AI 랩들의 ARR 성장이 사이버 보안(백신 판매)에서 발생, Neocloud 및 추론 서비스 제공업체가 주요 공격 타겟으로 부상.\n단서: Anthropic의 공시 예정 내용, NIST의 포스트 양자 암호 표준 취약점 노출 여부, FAA/NSA의 성급한 패치로 인한 시스템 셧다운 사례.",
+    "summary": "결론: AI 에이전트 기반 취약점 발굴 비용 급락으로 2026년 11월 누적 NVD 공개 CVE가 107,134건(2025년 연간 49,972건의 2배 초과, 10월 17,481건으로 2025년 1월 대비 약 4×)까지 폭증했으며, 원문은 프런티어 AI 랩이 사이버 방어 수익화로 2027년 500억 달러 이상의 신규 ARR을 창출할 것으로 추정함.\n근거:\n조건·한계: 본 문서는 유료 미리보기(일부)로 Hugging Face 에이전트 스웜 공격 비용의 세부 산출 근거(\"The Actual Cost of an Agent Swarm Attack\")가 누락됐고, 원문 내 GDPx·OpenRouter·CIRG 등 이미지 차트는 직접 판독하지 못함. RSA-2048 및 양자내성암호(ML-KEM·ML-DSA) 해독 관련 내용은 미확인 루머·추측 단계로 명시되어 있으며, 2027년 500억 달러 이상 사이버 방어 매출은 저자 추정치임.",
     "url": "https://newsletter.semianalysis.com/p/cybersecurity-monday-the-covid-moment",
     "source": "https://newsletter.semianalysis.com",
     "detected_at": "2026-12-01T14:18:40.558350+00:00",
@@ -155,16 +155,16 @@ window.POSTS = [
     "published_at": "2026-11-30T13:22:31.447Z",
     "feed_summary": "# [SemiAnalysis 분석] Cybersecurity Monday: The COVID Moment Is Here\n\n| 항목 | 내용 |\n|---|---|\n| 발행일 | 2026-11-30 |\n| 출처 | SemiAnalysis |\n| 저자 | Jordan Nanos, Evan Cloutier, Sam Harshe, Dylan Patel |\n| 수집 범위 | 유료 미리보기(일부) (본문 하단 \"The Actual Cost of an Agent Swarm Attack\" 상세 계산식 누락) |\n| 정리 관점 | 반도체·전자·컴퓨팅",
     "points": [
-      "[시장] AI 랩의 비즈니스 모델 변화: 병 주고 약 주기",
-      "[아키텍처] 암호화 체계의 근간 흔들림 (RSA 및 격자 기반 암호)",
-      "[비즈니스] Neocloud의 보안 취약성과 공급망 공격"
+      "[시장·비즈니스] AI 랩의 \"질병 유발·백신 판매\" 구조와 500억 달러 사이버 방어 ARR",
+      "[인프라·네오클라우드] 네오클라우드의 4단계 신뢰 사슬 취약성과 ZDR 신뢰 붕괴",
+      "[시스템·운영] 암호체계 전환 리스크와 \"치료가 병보다 치명적인\" 변경 관리 병목"
     ],
-    "takeaway": "반도체 기업: 보안 가속기 및 하드웨어 보안 모듈(HSM) 설계 역량이 핵심 차별화 요소가 됨.\n클라우드 사업자(CSP): Neocloud와의 보안 격차를 마케팅 포인트로 활용 가능하나, 공급망 공격(LiteLLM 등)에서는 자유롭지 못함.\n엔터프라이즈: 보안 예산 CAPEX 비중 급증 불가피. AI 랩의 보안 솔루션(Glasswing 등) 도입 검토 필요.\n메모리·스토리지: 암호화 알고리즘 변경에 따른 데이터 재암호화 과정에서 대규모 I/O 부하 발생 가능.\n판단을 바꿀 조건: NIST나 주요 암호학계에서 격자 기반 암호의 안전성을 재입증하거나, Anthropic의 공시 내용이 단순 소프트웨어 버그 수준에 그칠 경우.",
+    "takeaway": "프런티어 AI 랩(Anthropic·OpenAI): 사이버 방어(Glasswing·Daybreak 및 대형 엔터프라이즈 8~9자리 계약)가 2027년 500억 달러 이상 규모의 고마진 순증 ARR 원천이 되며, 동시에 상장사 공시 의무·중대 안전 사고 보고·증류 방지(CoT 암호화) 부담이 커짐.\n네오클라우드·추론 사업자(Fireworks·OpenRouter 입점사 등): 호스트 커널 패치·테넌트 격리·ZDR 감사 미달 사업자는 퇴출·고객 이탈(Cursor·Notion 사례)로 가동률(Q)과 기업가치가 직격탄을 맞으며, 보안 투자가 필수 CAPEX/OPEX로 전환됨.\n엔터프라이즈·공공 인프라: 레거시 소프트웨어(PHP·Ruby·musl·구형 라우터) 패치와 잠재적 암호체계 전환 수요가 급증하나, 변경 관리·롤백 체계 미비 시 NSA·FAA형 대형 서비스 중단 리스크가 상존함.\n판단을 바꿀 조건: CIRG 및 Anthropic 발표가 암호체계에 실질적 위협이 없는 제한적 결과로 확인되고, 2027년 엔터프라이즈 예산 사이클에서 AI 랩 대상 사이버 방어 지출이 기존 보안 벤더 대비 미미한 수준에 그치면 기존 판단을 수정함.",
     "has_detail": true
   },
   {
     "title": "Evaluating Recent Model Releases on GDPx",
-    "summary": "OpenAI의 GPT-6.2 Astra가 실질적 지능 지표에서 1위를 탈환했으나, 소프트웨어 엔지니어링(SWE) 및 사용성 측면에서 병목이 확인됨.\n배경: 기존 벤치마크(Terminal Bench 등)의 포화로 인해 변별력이 하락하자, SemiAnalysis가 11개 고부가가치 산업 도메인을 타겟팅한 GDPx 벤치마크를 통해 최신 모델 재평가.\n핵심 팩트: GPT-6.2 Astra가 종합 1위(19.3%), Anthropic Fable 5.2가 2위(16.4%) 기록. Google Gemini 4 Neon은 Bio 도메인에서 강세이나 종합 지능은 여전히 3위권.\n영향도: OpenAI가 가성비(Cost-Performance) 파레토 곡선을 독점 중이며, Anthropic은 SWE 도메인에서 압도적 우위 유지.\n단서: 안전 분류기(Safety Classifier) 작동 여부에 따라 Cyber, Bio, Alignment 도메인 점수가 크게 왜곡됨(Sandbagging).",
+    "summary": "결론: SemiAnalysis의 고난도 프런티어 벤치마크 GDPx(11개 도메인, 206개 태스크) 종합 평가에서 GPT-6.2 Astra가 19.3%로 1위, Fable 5.2가 16.4%로 2위를 기록했으며, Gemini 4 Carbon(10.9%, 5위)·Gemini 4 Neon(10.1%, 6위)은 여전히 선두 2개사와 큰 격차를 보임.\n근거:\n조건·한계: 모든 GDPx 실행은 각 모델의 최고 추론 레벨(highest possible reasoning level) 조건의 실측임. 종합 기본 리더보드는 전 도메인 이진 채점(법률·금융 기본 이진)이며, 안전 분류기 영향 도메인(cyber·bio·alignment) 제외 및 부분 채점 전환 시 6.2 Astra 32.2% vs Fable 5.2 29.9%로 격차 축소됨. 차트 이미지 내부 수치와 유료 구간은 미판독·누락됨.",
     "url": "https://newsletter.semianalysis.com/p/evaluating-recent-model-releases",
     "source": "https://newsletter.semianalysis.com",
     "detected_at": "2026-11-26T14:21:32.884406+00:00",
@@ -173,16 +173,16 @@ window.POSTS = [
     "published_at": "2026-11-26T00:05:35.537Z",
     "feed_summary": "# [SemiAnalysis 분석] Evaluating Recent Model Releases on GDPx\n\n| 항목 | 내용 |\n|---|---|\n| 발행일 | 2026-11-26 |\n| 출처 | SemiAnalysis |\n| 저자 | Max Kan, Andrew Megalaa, Adam Holter, Dylan Patel |\n| 수집 범위 | 유료 미리보기(일부) (본문 하단 paywall 존재로 인해 상세 도메인별 분석 일부 누락 가능성 있음) |\n| 정리 관점 | 반도체·전자·컴퓨팅 시스템 실무자의 읽기 노트 |\n\n> 읽는",
     "points": [
-      "[시장] OpenAI와 Anthropic의 2강 체제 고착 및 Google의 추격",
-      "[아키텍처] 추론 비용 및 토큰 효율성의 극심한 차이",
-      "[소프트웨어] 프롬프트 캐싱(Prompt Caching) 기술이 운영 비용의 핵심 변수로 부상"
+      "[시장] 대중 체감(대화 친화도·SWE)과 프런티어 추론 역량 간 괴리",
+      "[소프트웨어] 토큰 폭증(서브에이전트)과 프롬프트 캐싱이 추론 원가를 지배",
+      "[시장] 프런티어 안전 분류기 강화와 도메인 특화 모델의 부상"
     ],
-    "takeaway": "반도체 기업: 칩 설계 자동화에 6.2 Astra 도입 검토 필요.\n클라우드 사업자: 프롬프트 캐싱 등 추론 스택 최적화가 고객 유치(비용 절감)의 핵심 경쟁력임을 확인.\n소프트웨어 기업: 코딩 에이전트 구축 시 Fable 5.2가 성능 우위에 있으나, 비용 효율성 면에서는 6.2 Sol 등 OpenAI 라인업이 유리할 수 있음.\n판단을 바꿀 조건: Anthropic이 추론 효율성을 개선한 차기 모델을 내놓거나, Google의 캐싱 스택이 OpenAI를 추월하여 TCO 역전이 일어날 경우.",
+    "takeaway": "프런티어 AI 연구소(OpenAI·Anthropic·Google): OpenAI는 과학·공학·금융·법률 추론 및 파레토 원가 우위를 기반으로 SFT·SWE 보완이 과제임. Anthropic은 SWE 1위(24.4%) 우위를 지키되 서브에이전트 토큰 폭증(태스크당 $88) 통제가 필수임. Google은 모델 반등에 맞춰 프롬프트 캐싱 등 서빙 스택 최적화 속도가 GCP API 점유율 회복의 관건임.\n클라우드·추론 인프라 사업자: Fable 5.2식 다중 서브에이전트 패턴과 1.23M 출력 토큰/태스크 추세는 decode 연산·HBM 대역폭 수요를 급증시키며, 동시에 높은 캐시 히트율을 유지하는 KV 캐시 오프로드·라우팅 아키텍처 투자를 요구함.\n중국 AI 랩 및 오픈웨이트 생태계: Qwen4-Max가 중국 선두(7.44%)이나 프런티어 1티어 대비 격차가 크고, 공개 벤치마크 최적화(Terminal Bench 4.1)만으로는 고난도 다도메인 실전 성능으로 이어지지 않음이 확인됨.\n판단을 바꿀 조건: Fable 5.2의 중간 추론 레벨 비용-성능 파레토가 6.2 Astra를 상회하거나, Google의 후속 캐싱·모델 업데이트로 Gemini 4 계열이 칩 설계·SWE·재료과학 등 비-바이오 핵심 도메인에서 1티어(16~19%대)에 진입하는 GDPx 실측이 확인되면 판단 수정 필요.",
     "has_detail": true
   },
   {
     "title": "Nvidia and the World Without Jensen",
-    "summary": "핵심 사건: Nvidia 창업자 Jensen Huang이 개인적 윤리 문제(중국 자산가 및 부하 직원과의 부적절한 관계)와 대중 수출 통제 우회(GPU 밀수) 혐의에 대한 조사 끝에 사임함.\n배경: 미 정보 공동체(IC)의 압박과 RASA(원격 접속 보안법) 통과를 앞둔 정치적 결단이 작용한 것으로 보임.\n영향: Jensen 1인 체제에 최적화된 Nvidia의 의사결정 구조(60명의 직속 보고자)와 공급망 장악력(HBM 등)이 약화될 위기.\n단서: Colette Kress가 임시 CEO를 맡았으나, 기술적 리더십과 공급망 협상력을 대체할 적임자 부재가 핵심 리스크임.",
+    "summary": "결론: Jensen Huang이 33년 만에 Nvidia CEO에서 물러나고 Colette Kress가 임시 CEO를 맡으면서, 1.5 GW 초과 대중 GPU 밀수 논란과 RASA 법안 상원 표결이 맞물려 Nvidia의 공급망 독점력·$530B 규모 네오클라우드 금융 보증·중국발 CUDA 오픈소스 생태계가 동시 약화될 위험에 직면함.\n근거:\n조건·한계: 1.5 GW 밀수 물량, HBM4 가격대, 2028년 비-Nvidia 70% 초과 비중은 SemiAnalysis 유료 모델 기반 저자 추정·전망임. 기소 사례 2건은 법원 계류 중인 기소장 혐의(일부 피고 유죄 인정, 일부 무죄 주장)이며, CEO 퇴진 배후의 미 정보기관·RASA 연계 해석은 저자 추정(원문 \"best conspiracy theory take\")임. 핵심 결론부(\"What Does Nvidia Look Like Without Jensen?\")는 유료 차단으로 누락됨.",
     "url": "https://newsletter.semianalysis.com/p/nvidia-and-the-world-without-jensen",
     "source": "https://newsletter.semianalysis.com",
     "detected_at": "2026-11-21T13:27:57.721688+00:00",
@@ -191,16 +191,16 @@ window.POSTS = [
     "published_at": "2026-11-12T18:06:26.527Z",
     "feed_summary": "# [SemiAnalysis 분석] Nvidia and the World Without Jensen\n\n| 항목 | 내용 |\n|---|---|\n| 발행일 | 2026년 11월 12일 |\n| 출처 | SemiAnalysis (Substack) |\n| 저자 | Dylan Patel, Doug, Wayne Ma, Jordan Nanos |\n| 수집 범위 | 유료 미리보기(일부) - Jensen 사임 배경과 공급망 영향 위주, 사임 후 Nvidia의 구체적 모습 섹션부터 유료 제한 |\n| 정리 관점 | 반도체·전자·컴퓨팅 시스템 실무자의 읽",
     "points": [
-      "[비즈니스] Jensen 1인 지배 구조의 양날의 검",
-      "[시장] 공급망 장악력의 개인화와 해체 가능성",
-      "[소프트웨어] 오픈소스 생태계와 중국발 혁신의 단절"
+      "[공급망] 창업자 개인 협상력 상실에 따른 HBM·파운드리 우선권 및 원가 우위 분산",
+      "[비즈니스] 60명 직속 체제의 후계 공백과 $530B 부외 보증(Jensen Put) 위축 리스크",
+      "[소프트웨어] RASA 대중 원격접속 차단 시 CUDA 오픈소스 혁신 유입 단절 및 국산 NPU 가속"
     ],
-    "takeaway": "반도체 기업(Nvidia): 창업자 리스크가 현실화됨. 기술 리더십보다 공급망 협상력과 금융 보증 시스템의 붕괴가 더 치명적일 수 있음.\n경쟁사(AMD, Broadcom 등): Nvidia의 공급망 독점이 느슨해지는 2027~2028년이 시장 점유율 확대의 결정적 기회가 될 것임.\n클라우드 사업자(Hyperscalers): Nvidia에 대한 의존도를 낮추기 위한 자체 칩(XPU) 개발 속도를 더욱 높일 것으로 보임.\n메모리 공급사(SK하이닉스 등): 특정 고객사에 대한 과도한 가격 할인 압박에서 벗어나 고객 다변화 및 수익성 개선의 기회로 삼을 수 있음.",
+    "takeaway": "Nvidia: 단기 제품 로드맵(Blackwell/Rubin)보다 60명 직속 체제 개편, 영구 CEO 선임, $530B 부외 보증 정책 유지 여부, 대중 밀수 컴플라이언스 리스크 해소가 밸류에이션과 출하량(Q)의 핵심 변수로 부상함.\n경쟁사(AMD·Broadcom·하이퍼스케일러 ASIC): Jensen의 개인적 공급망 독점 완화 시 2027~2028년 HBM4·파운드리 할당(Q) 확보 여건이 개선되고 HBM 매입 단가 격차 축소 기대. 단, AMD 역시 중국 공급망·엔지니어 의존 및 RASA 파급에서 자유롭지 못함.\n메모리·파운드리 공급망(SK Hynix·TSMC 등): 단일 고객(Nvidia)의 가격 협상력·독점 약정 집중도가 낮아지면 타 Tier 1 고객향 물량 배분과 판가(P) 협상 여지가 커지나, Nvidia의 공격적 투자 독려 축소 시 장기 증설 속도 조율 필요.\n네오클라우드·AI 스타트업: \"Jensen Put\" 축소 시 비투자적격 네오클라우드의 차입 비용 상승 및 확장 둔화 위험. RASA 통과 시 아시아·중동·유럽 등 대중 원격 용량 판매 네오클라우드의 즉각적 매출 타격 및 서구 스타트업의 중국발 오픈소스 모델·커널 유입 감소 우려.\n판단을 바꿀 조건: Nvidia 이사회가 공급망·아키텍처·대외협상 역량을 갖춘 영구 CEO를 조기 선임해 $530B 보증·HBM4 물량 우대를 유지하고, 상원에서 RASA가 부결되거나 신뢰 클라우드 원격접속 허용 형태로 완화 수정되면 부정적 파급 전망 수정 필요.",
     "has_detail": true
   },
   {
     "title": "The Iron(wood) Throne: Google's TPU Stakes Its Claim on Inference",
-    "summary": "핵심 팩트: 구글 TPUv7(Ironwood)이 InferenceX/AgentX 벤치마크에서 NVIDIA B200/B300 대비 FP8 환경에서 우수한 가성비(Performance per Dollar)를 입증함.\n배경: NVIDIA의 CUDA 생태계 장악에 맞서 구글은 vLLM, SGLang, PyTorch 등 오픈소스 커뮤니티와 협력하여 TPU 소프트웨어 스택을 외부화하고 있음.\n영향도: 에이전트형 워크로드(Long-context, Multi-turn)에서 TPUv7이 실질적인 대안으로 부상하며, NVIDIA의 독점적 지위에 균열을 내기 시작함.\n단서: NVIDIA는 FP4 데이터 타입을 통해 가성비 우위를 유지하려 하나, TPUv7은 FP8 기반에서도 특정 모델(Qwen3.5 등)에서 NVIDIA의 FP4 결과보다 높은 가성비를 기록함.",
+    "summary": "결론: Google TPUv7(Ironwood)이 vLLM·SGLang·llm-d 등 오픈소스 생태계와 결합해 장문·멀티턴 에이전트 추론 벤치마크 AgentX 4개 모델에서 외부 고객 비용 기준 NVIDIA GPU 대비 동등하거나 우수한 달러당 성능(FP8 기준 GLM-5.2에서 B200·B300·MI355X 대비 1.2x~2.7x, Qwen3.5 397B에서 GB300 NVL72 FP4 대비 1.67x)을 실측으로 입증함.\n근거:\n조건·한계: InferenceX/AgentX 장문·멀티턴·고프리픽스 재사용·서브에이전트 버스트 워크로드 실측 기준(외부 구매 고객 TCO 기준, 단 Kimi K3 일부는 Google 내부 원가 병기). Rubin(VR200) 수치는 NVIDIA의 미검증 preview 제출이며 TPUv7과의 세대 불일치 비교임. 본문 내 다수의 벤치마크 차트 이미지는 텍스트만 수집되어 미판독이며, 글 후반부 유료 구독자 구간은 누락됨.",
     "url": "https://newsletter.semianalysis.com/p/tpu-strikes-the-king",
     "source": "https://newsletter.semianalysis.com",
     "detected_at": "2026-11-10T13:42:31.706764+00:00",
@@ -209,11 +209,11 @@ window.POSTS = [
     "published_at": "2026-11-10",
     "feed_summary": "# [SemiAnalysis 분석] The Iron(wood) Throne: Google's TPU Stakes Its Claim on Inference\n\n| 항목 | 내용 |\n|---|---|\n| 발행일 | 2026-11-10 |\n| 출처 | SemiAnalysis (Substack) |\n| 저자 | Bryan Shan, Alec Ibarra, Cam Quilici 외 4인 |\n| 수집 범위 | 유료 미리보기(일부) (본문 하단 \"Paid\" 및 구독 안내 문구 존재) |\n| 정리 관점 | 반도체·전자·컴퓨팅 시스템 실무자의 읽기 ",
     "points": [
-      "[아키텍처] TPUv7의 에이전트 워크로드 최적화: 원문은 TPUv7이 SparseCore를 활용해 1M 토큰 이상의 롱 컨텍스트에서 산재된 메모리 접근(Scattered memory access)을 효율적으로 처리하며, Megakernel 도입으로 커널 런칭 오버헤드를 제거했다고 밝힘. 필자 판단: 이는 기존 학습 중심 설계에서 추론 전용 가속기로서의 체질 개선이 성공적으로 이루어지고 있음을 시사함.",
-      "[비즈니스] NVIDIA의 관료주의와 생태계 리스크: 원문은 NVIDIA가 드라이버 기능 추가 등 오픈소스 요청에 대해 법무 검토 등을 이유로 수개월씩 지연시키는 반면, AMD와 구글은 신속하게 대응하고 있다고 비판함. 필자 판단: 하드웨어 성능 차이가 좁혀지는 상황에서 소프트웨어 지원 속도가 고객사 이탈의 핵심 변수가 될 수 있음.",
-      "[소프트웨어] 분산 추론(Disaggregated Serving)의 실효성: 원문은 llm-d(K8s 라우터)를 통해 Prefill과 Decode를 분리 운영함으로써 TPUv7이 GB300 FP8 대비 모든 인터랙티비티 구간에서 우위를 점했다고 주장함. 필자 판단: 대규모 클러스터를 보유한 하이퍼스케일러에게는 단일 칩 성능보다 시스템 레벨의 오케스트레이션 효율이 더 중요한 경쟁 요소임."
+      "[소프트웨어] 오픈소스 생태계 외주화와 Megakernel이 TPU의 CUDA 격차를 축소함",
+      "[아키텍처] TPUv7의 시스톨릭 어레이 패딩·FP4 부재 한계와 소프트웨어·SparseCore 우회",
+      "[시장] NVIDIA의 추론 마진 방어전과 세대 전환 압력"
     ],
-    "takeaway": "반도체 기업(NVIDIA): 관료주의 타파와 오픈소스 커뮤니티에 대한 리소스 제공 확대가 시급함.\n경쟁사(AMD): 신속한 기능 대응(MonoKernel 등)으로 NVIDIA의 빈틈을 잘 공략하고 있음.\n클라우드 사업자: 구글 TPUv7이 Oracle 등 타사 클라우드에 공급되면서 NVIDIA 의존도를 낮출 수 있는 실질적 수단이 됨.",
+    "takeaway": "Google(TPU): vLLM·SGLang·llm-d 오픈소스 생태계 투자와 외부 고객 원가 기준 AgentX 실측 확보로 Oracle·OpenAI·Anthropic·Meta향 외부 판매(Q) 확대 근거를 확보함. 다만 FP4 부재 해결을 위한 2027년 1분기 TPUv8 적기 출시와 프리필 커널 개선이 필수임.\nNVIDIA: 프록시 모델(Qwen3.5 397B)과 FP8 영역에서 가격 경쟁력 압박이 가시화됨. 추론 ASP·마진 방어를 위해 드라이버·텔레메트리 관련 내부 법무·승인 절차 축소, 오픈소스 메인테이너 클러스터 지원 확대, Rubin(VR200) 독립 검증 및 양산 가속이 요구됨.\nAMD: MonoKernel 선행 도입과 적극적인 오픈소스 클러스터·CI 지원으로 개발 민첩성을 확보했으나, FP8 AgentX(GLM-5.2)에서 MI355X가 TPUv7 대비 1.2x~2.7x 열위인 만큼 차세대 실리콘과 소프트웨어 튜닝 병행이 필요함.\n하이퍼스케일러 및 AI 랩: 멀티벤더(NVIDIA GPU + Google TPU) 혼합 배치를 위한 프로덕션 오픈소스 서빙 스택(vLLM TorchTPU, SGLang-TorchTPU, llm-d)의 실전 가용성이 확인되어 추론 CAPEX 및 토큰 원가 협상력이 확대됨.\n판단을 바꿀 조건: NVIDIA가 Rubin(VR200) 독립 재현 벤치마크에서 TPUv8i(FP4 지원) 대비 큰 폭의 달러당 성능 우위를 유지하거나, Google 외부 고객 대상 TPUv7/v8 대량 배포에서 오픈소스 스택 안정성·프리필 지연 문제가 해소되지 못할 경우 TPU의 외부 추론 시장 점유 확대 판단을 수정해야 함.",
     "has_detail": true
   },
   {
@@ -5690,7 +5690,7 @@ window.POSTS = [
   },
   {
     "title": "Can AMD break the CUDA Moat? AMD Advancing AI 2026",
-    "summary": "핵심 팩트: AMD는 차세대 AI 가속기 MI455X와 Helios 랙 아키텍처를 통해 하드웨어 사양(FLOPs, 메모리 대역폭)에서 NVIDIA Rubin(SM107)과 대등하거나 우위에 섬.\n소프트웨어 진전: ROCm은 과거 '작동 불능' 상태에서 벗어나 vLLM, SGLang 등 주요 프레임워크에 업스트림(Upstream) 통합되는 등 급격히 개선됨. 특히 에이전트 기반 커널 생성(GEAK)으로 개발 속도를 높임.\n영향도: Anthropic(2GW 규모 도입), Microsoft(Helios 도입) 등 대형 고객사 확보. Meta와 OpenAI에는 주가 연동형 리베이트를 통해 사실상 '마이너스 비용' 수준의 파격적 TCO 제공.\n단서(리스크): 내부 개발용 GPU 클러스터 부족으로 인한 소프트웨어 검증(CI) 지연, Helios 랙의 복잡한 케이블 설계 및 리타이머(Retimer) 과다 사용으로 인한 생산 수율/신뢰성 문제가 발목을 잡고 있음.",
+    "summary": "결론: AMD는 최초의 TSMC N2(2nm)·5.5x 레티클 CoWoS-L·12스택 HBM4(432 GB, 23.3 TB/s) 기반 MI455X 실리콘과 에이전트 기반 커널 자동화(ROCm.ai/GEAK), OpenAI·Meta 대상 최대 105% 지분 리베이트 구조를 앞세워 점유율 확대 가능성을 크게 높였으나, Helios 랙 양산 병목(플라이오버 케이블·550개+ 리타이머)과 내부 개발·CI GPU 클러스터 부족이라는 두 가지 리스크 해결이 전제됨.\n근거:\n조건·한계: MI455X·Helios·Meta 커스텀 사양은 공급망 조사·AMD 발표·모델링(AI Networking Model) 기반이며, 소프트웨어 평가는 2026년 7월 시점 GitHub PR·InferenceX/AgentX(내부 트레이스 3개월, 중앙값 ISL 140k·OSL 396) 실측 기준임. 본문 다수 도식·차트 이미지는 미판독이며, Part 3(TCO 및 105% 지분 리베이트 상세 계산)는 유료 구간으로 누락됨.",
     "url": "https://newsletter.semianalysis.com/p/can-amd-break-the-cuda-moat-amd-advancing",
     "source": "https://semianalysis.com/",
     "detected_at": "2026-09-29T15:00:46.151910+00:00",
@@ -5700,17 +5700,17 @@ window.POSTS = [
     "title_ko": "AMD는 CUDA 해자를 넘을 수 있나 — Advancing AI 2026 점검",
     "category": "acc",
     "takeaway": "AMD가 OpenAI 할인과 소프트웨어 개선으로 CUDA 해자 돌파 시도",
-    "points": [
-      "OpenAI 대상 최대 105% 지분 리베이트 할인",
-      "에이전틱 커널 생성 통한 SW 품질 개선",
-      "MI455X 양산 램프업과 내부 클러스터 안정화 과제"
-    ],
     "entities": [
       "NVIDIA",
       "AMD",
       "OpenAI"
     ],
     "feed_summary": "# [SemiAnalysis 분석] Can AMD break the CUDA Moat? AMD Advancing AI 2026\n\n| 항목 | 내용 |\n|---|---|\n| 발행일 | 2026년 7월 24일 (게시물 내 날짜와 제목의 2026년 11월 10일 혼재, 내용상 2026년 중반 시점) |\n| 출처 | SemiAnalysis (Substack) |\n| 저자 | Bryan Shan, Daniel Nishball, Myron Xie 외 9명 |\n| 수집 범위 | 유료 미리보기(일부) - 파트 3(TCO 및 OpenAI/Meta ",
+    "points": [
+      "[아키텍처] 선단 실리콘(N2·SoIC-X·aLSI) 물량 공세와 시스템·SerDes 열세의 비대칭",
+      "[소프트웨어] AI 코딩 에이전트의 CUDA 인력 격차 상쇄와 내부 CI 인프라 병목의 충돌",
+      "[비즈니스] 지분 리베이트 기반 TCO 역전과 고객사(Meta) 커스텀 스펙 리스크"
+    ],
     "has_detail": true
   },
   {
@@ -6226,8 +6226,8 @@ window.POSTS = [
     "has_detail": true
   },
   {
-    "title": "Kimi K3: The Manos, The Mythos, The Legendos",
-    "summary": "핵심 아키텍처: Moonshot AI의 Kimi K3는 선형 어텐션(KDA), 깊이 방향 어텐션(Attention Residuals), 압축 MoE(LatentMoE)를 결합한 하이브리드 구조임.\nKDA 도입: 기존 Softmax 어텐션의 $O(L^2)$ 복잡도를 $O(L)$로 개선한 Kimi Delta Attention(KDA)을 통해 긴 문맥 처리 효율을 극대화함.\n추론 최적화: MLA(Multi-head Latent Attention)의 KV 캐시 압축 한계를 KDA와의 3:1 하이브리드 구성으로 보완하여 에이전트 워크로드(Append-Prefill) 대응력을 높임.\n시스템 시사점: 모델 깊이(Depth)와 통신(Communication) 효율을 위해 블록 단위 어텐션과 잠재 공간(Latent) MoE를 활용, 하드웨어 대역폭 한계를 아키텍처 수준에서 해결하려 함.",
+    "title": "Kimi K3, The Manos, The Mythos, The Legendos",
+    "summary": "결론: Moonshot의 Kimi K3는 3:1 KDA:MLA 하이브리드 어텐션, Block Attention Residuals(1.25배 연산 효율, 파이프라인 오버헤드 4%), Stable LatentMoE(잠재 차원 3584·활성 전문가 16개·중간 차원 3072), Quantile Balancing을 결합해 장문·고효율 구조를 구현했으나, 실전 에이전트 추론(InferenceX, Claude Code 트레이스)에서는 모델 크기와 MLA의 append-prefill 비효율로 B200 단일 노드 적재 불가 및 B300 동시성 8 초과 시 KV 캐시 스래싱(히트율 95%→10% 미만)이 발생함.\n근거:\n조건·한계: KDA·MLA·LatentMoE 복잡도 및 통신/연산비는 제1원리 수식 모델링, MLA 42.67배·3.4배는 DeepSeek V3 구성 예시 기반임. 추론 실측은 InferenceX Claude Code 1시간 리플레이(턴당 중앙값 입력 142K·출력 444 토큰, 세션당 65턴) 조건이며, B300 서빙 상세 그래프 이후 유료 구간과 차트 이미지는 누락·미판독됨.",
     "url": "https://newsletter.semianalysis.com/p/kimi-k3-the-manos-the-mythos-the",
     "source": "https://semianalysis.com/",
     "detected_at": "2026-09-28T14:51:55.839102+00:00",
@@ -6237,15 +6237,15 @@ window.POSTS = [
     "title_ko": "문샷 AI Kimi K3 모델 아키텍처와 추론 성능",
     "category": "model",
     "takeaway": "문샷 AI Kimi K3 모델 아키텍처의 혁신과 추론 연산 특성",
-    "points": [
-      "Kimi K3 모델 세부 아키텍처 분석",
-      "초장문 컨텍스트 추론 연산 최적화",
-      "프론티어 모델 대비 벤치마크 결과 비교"
-    ],
     "entities": [
       "Moonshot AI"
     ],
     "feed_summary": "# [SemiAnalysis 분석] Kimi K3: The Manos, The Mythos, The Legendos\n\n| 항목 | 내용 |\n|---|---|\n| 발행일 | 2026년 8월 3일 (원문 표기 기준, frontmatter는 11월 12일로 혼재) |\n| 출처 | SemiAnalysis |\n| 저자 | Kimbo Chen, Shubham Choudhari, Bryan Shan, Dylan Patel |\n| 수집 범위 | 유료 미리보기(일부) (InferenceX 벤치마크 상세 및 결론부 일부 누락) |\n| 정리 관점 | ",
+    "points": [
+      "[아키텍처] 선형 어텐션(KDA)과 MLA 하이브리드의 에이전트 서빙 한계",
+      "[아키텍처] Block AttnRes와 LatentMoE 중간 차원 확대의 시스템-모델 공동설계",
+      "[시스템] 초대형 가중치 모델의 단일 노드 HBM 잔여 용량과 캐시 스래싱 병목"
+    ],
     "has_detail": true
   },
   {
@@ -6297,7 +6297,7 @@ window.POSTS = [
   },
   {
     "title": "The Future of Meta Superintelligence: A 1 Year Progress Update",
-    "summary": "배경: Llama 4의 실패 이후 마크 저커버그는 Meta Superintelligence(MSL) 조직을 전면 재편함.\n핵심 팩트: Meta는 1GW급 \"Titan\" 데이터센터 5개를 동시 건설 중이며, 3,000명의 엔지니어를 RL(강화학습) 환경 구축에 전면 배치함.\n영향도: 2026년 말까지 Meta의 AI 연산 자산이 OpenAI와 Anthropic을 추월할 것으로 전망됨.\n단서: 현재 Muse Spark 1.1 모델은 경쟁사(Anthropic Opus 4.6 등) 대비 여전히 열세이나, 데이터·인재·컴퓨트 3요소의 확충 속도가 가장 가파름.",
+    "summary": "결론: Meta Superintelligence Labs(MSL)는 2026년 4월 공개한 Muse Spark와 출시 전 Muse Spark 1.1(Opus 4.6·GLM 5.2 수준)이 아직 OpenAI·Anthropic에 뒤처져 있으나, 약 3,000명 규모 인하우스 RL 환경 조직 신설, 5개 1 GW+ 타이탄 클러스터 동시 착공(2026년 말 AI 컴퓨트 OpenAI·Anthropic 추월 전망), 대규모 연구 인력 영입으로 데이터·컴퓨트·인재 3요소를 모두 최상위권으로 확보해 프런티어 추격 가능성이 가장 높은 하이퍼스케일러로 평가됨.\n근거:\n조건·한계: AI 컴퓨트 전망과 5개 타이탄 클러스터 추적은 SemiAnalysis 유료 모델(Tokenomics Model, Datacenter Industry Model, AI Networking Model) 및 위성 사진 기반 추정임. Muse Spark 1.1 평가는 SemiAnalysis의 출시 전 단기 자체 테스트 기준임. 본문 차트·위성 사진·네트워크 도식 이미지는 미판독이며, 마지막 섹션(\"What this means for Google\")은 유료 구간으로 누락됨.",
     "url": "https://newsletter.semianalysis.com/p/the-future-of-meta-superintelligence",
     "source": "https://semianalysis.com/",
     "detected_at": "2026-09-28T14:51:55.839102+00:00",
@@ -6307,16 +6307,16 @@ window.POSTS = [
     "title_ko": "메타 초지능 조직 1년 경과 — RL·컴퓨팅 클러스터 진척",
     "category": "biz",
     "takeaway": "메타 초지능 조직 개편 1년간의 강화학습 및 클러스터 구축 경과",
-    "points": [
-      "강화학습(RL) 파이프라인 고도화 진행",
-      "대규모 GPU 컴퓨팅 클러스터 확장 현황",
-      "차세대 오픈 모델 개발 로드맵 점검"
-    ],
     "entities": [
       "Intel",
       "Meta"
     ],
     "feed_summary": "# [SemiAnalysis 분석] The Future of Meta Superintelligence: A 1 Year Progress Update\n\n| 항목 | 내용 |\n|---|---|\n| 발행일 | 2026년 7월 9일 (게시물 상단 날짜 기준, frontmatter는 11월로 되어 있으나 본문 내 2026년 상황 묘사) |\n| 출처 | SemiAnalysis (Substack) |\n| 저자 | Max Kan, Julien Martin-Prin, Jeremie Eliahou Ontiveros, Dylan Patel |\n| 수집",
+    "points": [
+      "[데이터] 사내 업무 트래킹과 3,000명 전업 RL 조직으로 인간 데이터 공급망을 수직 통합함",
+      "[인프라] 5개 1 GW+ 타이탄 동시 착공과 AIBB 기반 2,000 km급 스케일어크로스",
+      "[조직] 자본·인재 결집에도 불구하고 실행 리스크와 문화 마찰이 잔존함"
+    ],
     "has_detail": true
   },
   {
@@ -6438,7 +6438,7 @@ window.POSTS = [
   },
   {
     "title": "US Grid Constraints: Towards 40GW+ of Behind-The-Meter Datacenter by 2028?",
-    "summary": "배경: AI 연구소와 하이퍼스케일러의 전력 수요 폭증으로 미국 전력망(Grid) 용량이 한계에 도달함. 전력망 연결(Interconnection) 지연이 2030년까지 이어지며 'Behind-The-Meter(BTM, 현장 발전)'가 유일한 대안으로 부상함.\n핵심 팩트: 2028년 이후 신규 미국 데이터센터(DC)의 50% 이상이 BTM으로 전력을 공급받을 전망이며, BTM 장비 시장(TAM)은 2029년 연간 50GW를 초과할 것으로 예측됨.\n영향도: 전력망 가용 용량(Headroom)은 2027년 마이너스로 전환될 것으로 보이며, 이는 가스 터빈, 연료 전지(Fuel Cell), RICE(왕복동 내연기관) 등 현장 발전 솔루션 기업에 강력한 순풍으로 작용함.\n단서: AI 학습(Training) 및 추론(Inference)의 가동시간(Uptime) 요구사항이 과거 'Five Nines(99.999%)'에서 'Two Nines(99%)' 수준으로 완화되면서 BTM의 경제적 타당성이 확보됨.",
+    "summary": "결론: 미국 전력망의 신규 ELCC(확정 용량) 순증이 연간 15 GW 수준에 그쳐 2027년 전국 계통 여유 용량(headroom)이 마이너스로 전환되면서, 미국 데이터센터 신규 전력 수요(+21 GW[2026] → +84 GW[2030])의 과반(50%+)을 2028년부터 BTM(Behind-The-Meter) 자체 발전이 담당하고 2029년에는 DC BTM 설비 연간 TAM이 50 GW/년을 돌파할 것으로 전망됨.\n근거:\n조건·한계: 전력 수요·공급·ELCC·헤드룸 수치는 SemiAnalysis 자체 모델(Energy Model, Datacenter Model, Accelerator Model, Tokenomics Model) 및 위성 사진 기반 추정·모델링임. Load Flexibility·송전망 증설·PJM/ERCOT 세부 트래커는 본문 범위 외(후속 기사 예정)임. 본문 다수 차트 이미지는 미판독이며, 마지막 섹션(\"Winners and Losers of the rise of Behind-The-Meter\")은 유료 구간으로 누락됨.",
     "url": "https://newsletter.semianalysis.com/p/us-grid-constraints-towards-40gw",
     "source": "https://semianalysis.com/",
     "detected_at": "2026-09-28T14:51:55.839102+00:00",
@@ -6448,21 +6448,21 @@ window.POSTS = [
     "title_ko": "미국 전력망 병목: 2028년 BTM 데이터센터 40GW+ 가능성",
     "category": "dc",
     "takeaway": "미국 전력망 송전 병목으로 2028년까지 40GW 규모 BTM DC 구축 전망",
-    "points": [
-      "송전망 계통 연계 대기 지연 심화",
-      "2028년까지 40GW+ 배후 전력망 구축 가능성",
-      "현장 발전(자가발전) 기반 데이터센터 확산"
-    ],
     "entities": [
       "Microsoft",
       "Google"
     ],
     "feed_summary": "# [SemiAnalysis 분석] US Grid Constraints: Towards 40GW+ of Behind-The-Meter Datacenter by 2028?\n\n| 항목 | 내용 |\n|---|---|\n| 발행일 | 2026-11-10 (본문 내 작성일은 2026-06-25로 표기됨) |\n| 출처 | SemiAnalysis (newsletter.semianalysis.com) |\n| 저자 | Jeremie Eliahou Ontiveros, Sebastian Orejas, Ellie Holbrook, Dylan Patel |",
+    "points": [
+      "[인프라] 정격 용량(Nameplate)과 확정 용량(ELCC·UCAP)의 괴리가 2027년 계통 병목을 확정함",
+      "[비즈니스] 5-nines에서 2-nines로의 SLA 완화가 BTM 경제성을 근본적으로 바꿈",
+      "[규제] ERCOT Batch Zero가 계통-BTM 하이브리드 공동배치(Co-location)의 표준 틀을 정립함"
+    ],
     "has_detail": true
   },
   {
     "title": "China’s CXMT Is Set to Challenge DRAM Incumbents",
-    "summary": "배경: 중국 최대 DRAM 제조사인 CXMT(ChangXin Memory Technologies)가 상하이 STAR Market IPO를 앞두고 있으며, 10년의 투자기를 거쳐 본격적인 수익 구간 및 글로벌 점유율 확대 단계에 진입함.\n핵심 팩트: 2025년 첫 흑자 전환($1B)에 이어 2026년 매출 $50B 돌파 예상. 웨이퍼 생산 능력은 2026년 말 350 kwspm으로 Micron(~385 kwspm)에 근접할 전망.\n영향도: 글로벌 DRAM 비트 출하량 점유율이 2025년 9%에서 2027년 12%로 상승하며, 특히 범용(Commodity) DRAM 시장에서 기존 3사(삼성, SK하이닉스, 마이크론)의 강력한 경쟁자로 부상.\n단서: 폭발적 성장은 기술 우위보다는 DRAM 슈퍼사이클에 따른 ASP(평균판매단가) 상승에 기인함. HBM 기술력과 수율은 여전히 선두 그룹과 큰 격차(HBM3 8-hi 종합 수율 약 25% 추정)를 보임.",
+    "summary": "결론: 중국 최대 DRAM 제조사 CXMT는 STAR Market IPO(2026년 5월 27일 CSRC 등록 제출)를 앞두고 메모리 슈퍼사이클 ASP 급등에 힘입어 매출이 FY25 ~$8.6B(+156% YoY)에서 1Q26 $7.3B(영업이익률 70%)·FY26 전망 ＞$50B로 급증하고 2026년 말 웨이퍼 캐파 ~350 kwspm(Micron ~385 kwspm 근접)에 도달할 전망이나, DDR5 비트당 원가는 Big 3 대비 30% 이상 높고 HBM3 8-Hi 종합 수율은 ~25%에 불과해 수익성 도약은 기술 경쟁력보다 사이클 가격 상승에 기인함.\n근거:\n조건·한계: 재무·지배구조 수치는 CXMT STAR Market IPO 증권신고서 및 공시 기반이며, ASP·비트당 원가·웨이퍼 캐파·HBM 수율(전공정 ~35%, 후공정 ~70%, 종합 ~25%)은 SemiAnalysis Memory Model 추정·모델링임. 본문 다수 차트·팹 위성 사진 이미지는 미판독이며, 수출 통제하 WFE 장비 국산화 곡선 및 HBM 추가 상세 구간은 유료 구간으로 누락됨.",
     "url": "https://newsletter.semianalysis.com/p/chinas-cxmt-is-set-to-challenge-dram",
     "source": "https://semianalysis.com/",
     "detected_at": "2026-09-28T14:51:55.839102+00:00",
@@ -6472,15 +6472,15 @@ window.POSTS = [
     "title_ko": "중국 CXMT, 기존 DRAM 업체에 도전 — IPO·공정 추격",
     "category": "mem",
     "takeaway": "중국 CXMT의 IPO와 공정 기술 개발로 기존 글로벌 DRAM에 도전",
-    "points": [
-      "CXMT 기업공개(IPO) 추진 및 투자 확대",
-      "DRAM 미세 공정 추격과 생산 능력 증설",
-      "기존 삼성·SK하이닉스·마이크론에 미칠 영향"
-    ],
     "entities": [
       "CXMT"
     ],
     "feed_summary": "# [SemiAnalysis 분석] China’s CXMT Is Set to Challenge DRAM Incumbents\n\n| 항목 | 내용 |\n|---|---|\n| 발행일 | 2026년 6월 23일 (데이터상 2026년 11월 10일 수집) |\n| 출처 | SemiAnalysis (newsletter.semianalysis.com) |\n| 저자 | Ray Wang, Myron Xie, Dylan Patel 등 |\n| 수집 범위 | 유료 미리보기(일부) - 장비 생태계 및 상세 HBM 분석 직전까지 수집됨 |\n| 정리 관점 | 반",
+    "points": [
+      "[시장] CXMT의 폭발적 수익성은 원가 경쟁력이 아니라 범용 DRAM 가격 급등의 산물임",
+      "[아키텍처] Qimonda BWL 유산에서 자체 R&D로 진화했으나, 비EUV 선단 공정과 HBM 적층 수율이 병목임",
+      "[비즈니스] STAR Market IPO 지배구조 왜곡과 정책적 HBM 배정의 상충"
+    ],
     "has_detail": true
   },
   {
