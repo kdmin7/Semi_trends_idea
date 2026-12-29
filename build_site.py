@@ -28,7 +28,7 @@ def build_all(html_only=False):
             with open(page_path, "r", encoding="utf-8") as f:
                 html = f.read()
             updated_html = re.sub(
-                r'assets/(data\.js|dashboard_meta\.js|dashboard-type\.css)(?:\?v=[^"\'\s>]+)?',
+                r'(?<!<code>)assets/(data\.js|dashboard_meta\.js|dashboard-type\.css)(?:\?v=[^"\'\s<>]+)?',
                 rf'assets/\1?v={ts}',
                 html,
             )
