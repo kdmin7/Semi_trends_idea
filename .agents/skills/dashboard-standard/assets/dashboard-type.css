@@ -1,0 +1,41 @@
+/* dashboard-standard v1.0 : 새 대시보드에 그대로 넣는 타이포 토큰.
+   수치는 내부 권장값(표준 아님). 근거는 references/sources.md */
+:root{
+  --font-sans:"Pretendard Variable",Pretendard,-apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --fs-h1:1.5rem; --fs-h2:1.25rem; --fs-h3:1.0625rem;
+  --fs-read:1rem; --fs-scan:.8125rem; --fs-min:.75rem;
+  --lh-head:1.25; --lh-scan:1.4; --lh-read:1.6;
+  --measure-ko:32em;  /* 한글 약 40자. 글꼴별로 다르므로 검사기로 확인 */
+  --measure-en:66ch;
+}
+body{font-family:var(--font-sans);font-size:var(--fs-read);line-height:var(--lh-read);
+  word-break:keep-all;overflow-wrap:break-word;text-align:start}
+
+/* 제목: 위는 넓게, 아래는 좁게 (근접성) */
+h1,h2,h3{line-height:var(--lh-head);letter-spacing:-.01em;text-wrap:balance;margin:2em 0 .5em}
+h1{font-size:var(--fs-h1);letter-spacing:-.02em;margin-top:0}
+h2{font-size:var(--fs-h2)} h3{font-size:var(--fs-h3)}
+
+p,li{text-wrap:pretty}              /* 미지원 브라우저는 무시 */
+.read p,.read li{max-width:var(--measure-ko)}
+.read:lang(en) p,.read:lang(en) li{max-width:var(--measure-en)}
+
+/* 훑어보는 영역 */
+.scan,table,nav,button{font-size:var(--fs-scan);line-height:var(--lh-scan)}
+small,.caption{font-size:var(--fs-min)}
+.eyebrow{text-transform:uppercase;letter-spacing:.06em;font-size:var(--fs-min)}
+
+/* 숫자 */
+table,.kpi,.num{font-variant-numeric:tabular-nums}
+td.num,th.num{text-align:right}
+.nowrap{white-space:nowrap}
+
+/* 선택 1) 혼용 시 영문만 키우기: 비율은 실측 후 조정
+@font-face{font-family:"LatinTuned";src:local("Roboto");unicode-range:U+0020-007E;size-adjust:104%}
+body{font-family:"LatinTuned",var(--font-sans)}
+*/
+/* 선택 2) 웹폰트 대체 글꼴 보정: 값은 글꼴 파일에서 계산해 채운다.
+   size-adjust는 override 값에도 곱해지므로 (원하는 값 / size-adjust)를 넣는다.
+@font-face{font-family:"BrandFallback";src:local("Arial");
+  size-adjust:<ratio>%;ascent-override:<a>%;descent-override:<d>%;line-gap-override:<g>%}
+*/

@@ -10,13 +10,16 @@ SCRIPTS_DIR = os.path.join(BASE_DIR, "scripts")
 DOCS_DIR = os.path.join(BASE_DIR, "docs")
 ASSETS_DIR = os.path.join(BASE_DIR, "assets")
 
-def build_all():
+def build_all(html_only=False):
     # 1. Build assets/data.js from output/results.json + enrich.json
-    build_data_script = os.path.join(SCRIPTS_DIR, "build_data.py")
-    if os.path.exists(build_data_script):
-        subprocess.run([sys.executable, build_data_script], check=True)
+    if html_only:
+        print("Skipping scripts/build_data.py (--html-only).")
+    else:
+        build_data_script = os.path.join(SCRIPTS_DIR, "build_data.py")
+        if os.path.exists(build_data_script):
+            subprocess.run([sys.executable, build_data_script], check=True)
 
-    # 2. Update cache buster in HTML pages to guarantee browser refresh shows new posts
+    # 2. Update cache buster in HTML pages to guarantee browser refresh shows new posts/styles
     pages = ["index.html", "dashboard.html"]
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
     for p in pages:
@@ -24,7 +27,11 @@ def build_all():
         if os.path.exists(page_path):
             with open(page_path, "r", encoding="utf-8") as f:
                 html = f.read()
-            updated_html = re.sub(r'assets/(data|dashboard_meta)\.js\?v=[^"\'\s>]+', rf'assets/\1.js?v={ts}', html)
+            updated_html = re.sub(
+                r'assets/(data\.js|dashboard_meta\.js|dashboard-type\.css)(?:\?v=[^"\'\s>]+)?',
+                rf'assets/\1?v={ts}',
+                html,
+            )
             if updated_html != html:
                 with open(page_path, "w", encoding="utf-8") as f:
                     f.write(updated_html)
@@ -47,4 +54,4 @@ def build_all():
     print("All site pages and assets successfully built and synced to docs/!")
 
 if __name__ == "__main__":
-    build_all()
+    build_all(html_only="--html-only" in sys.argv[1:])
