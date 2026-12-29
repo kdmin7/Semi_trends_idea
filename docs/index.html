@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <!-- dashboard-standard 타이포 토큰 -->
-  <link rel="stylesheet" href="assets/dashboard-type.css?v=20261229_233717">
+  <link rel="stylesheet" href="assets/dashboard-type.css?v=20261229_234321">
 
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -360,7 +360,7 @@
       font-size: var(--fs-read); line-height: 1.65;
       text-align: start; text-wrap: pretty;
       word-break: keep-all; overflow-wrap: break-word;
-      color: var(--sub); margin: 0; max-width: 18.5em;
+      color: var(--sub); margin: 0; max-width: none;
     }
     .view-quote {
       border-left: 2px solid var(--purple-bar); padding-left: 12px;
@@ -372,13 +372,13 @@
     .read .detail-ol-row {
       display: flex; align-items: flex-start; gap: 10px;
       font-size: var(--fs-read); line-height: 1.65; color: var(--sub);
-      text-align: start; text-wrap: pretty; max-width: 18.5em;
+      text-align: start; text-wrap: pretty; max-width: none;
     }
     .detail-ol-num { font-weight: 700; color: var(--warn); flex: none; font-variant-numeric: tabular-nums; }
     .read .detail-todo-row {
       display: flex; align-items: flex-start; gap: 10px;
       font-size: var(--fs-read); line-height: 1.65; color: var(--sub);
-      text-align: start; text-wrap: pretty; max-width: 18.5em;
+      text-align: start; text-wrap: pretty; max-width: none;
     }
     .detail-todo-row svg, .detail-todo-row i { margin-top: 4px; flex: none; }
     .detail-row-grid {
@@ -425,7 +425,7 @@
     .read .legacy-list li {
       display: flex; align-items: flex-start; gap: 8px;
       font-size: var(--fs-read); line-height: 1.65; color: var(--sub);
-      text-wrap: pretty; max-width: 18.5em;
+      text-wrap: pretty; max-width: none;
     }
 
     /* 표 (tabular-nums + 우측 정렬 .num) */
@@ -655,10 +655,10 @@
     <i data-lucide="check-circle" class="ic ic-emerald"></i>
     <span id="toastMsg">복사되었습니다.</span>
   </div>
-  <!-- 파이프라인 산출 데이터 (scripts/build_data.py → assets/data.js?v=20261229_233717 window.POSTS) -->
-  <script src="assets/data.js?v=20261229_233717"></script>
+  <!-- 파이프라인 산출 데이터 (scripts/build_data.py → assets/data.js?v=20261229_234321 window.POSTS) -->
+  <script src="assets/data.js?v=20261229_234321"></script>
   <script>
-    /* 데이터: assets/data.js?v=20261229_233717 의 window.POSTS (scripts/build_data.py 가 생성) */
+    /* 데이터: assets/data.js?v=20261229_234321 의 window.POSTS (scripts/build_data.py 가 생성) */
     const POSTS = Array.isArray(window.POSTS) ? window.POSTS : [];
     const USING_LIVE_DATA = POSTS.length > 0;
     const RAW_SOURCE_LINES = POSTS.map(p => p.url);
