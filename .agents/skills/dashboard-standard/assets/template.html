@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>대시보드 템플릿</title>
+<link rel="stylesheet" href="dashboard-type.css">
+<style>
+body{margin:0;padding:16px;background:#fff;color:#1c1c1e}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.kpi{border:1px solid #d0d0d5;border-radius:8px;padding:12px}
+.kpi b{display:block;font-size:1.5rem}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid #d0d0d5;padding:8px;text-align:left}
+td.num,th.num{text-align:right}
+.caption{color:#55555c}
+</style>
+</head>
+<body>
+<h1>프로젝트 현황</h1>
+<section class="read">
+<p>핵심 결론을 첫 문장에 씁니다.</p>
+</section>
+<div class="kpis">
+<div class="kpi">진행 과제<b>12</b></div>
+<div class="kpi">지연 과제<b>2</b></div>
+</div>
+<h2>고객별 샘플 요청</h2>
+<div class="wrap">
+<table>
+<thead><tr><th>고객</th><th>상태</th><th class="num">수량</th></tr></thead>
+<tbody>
+<tr><td>고객 A</td><td>평가 중</td><td class="num">1,200</td></tr>
+<tr><td>고객 B</td><td>출하 대기</td><td class="num">350</td></tr>
+</tbody>
+</table>
+</div>
+<p class="caption">예시 데이터입니다.</p>
+</body>
+</html>
