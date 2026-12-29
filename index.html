@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <!-- dashboard-standard 타이포 토큰 -->
-  <link rel="stylesheet" href="assets/dashboard-type.css?v=20261229_162234">
+  <link rel="stylesheet" href="assets/dashboard-type.css?v=20261229_231158">
 
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -39,6 +39,7 @@
       --amber: #b45309; --amber-bg: #fffbeb; --amber-bar: #d97706;
       --card-soft: #f8fafc;
       --glow-a: rgba(4, 120, 87, .12); --glow-b: rgba(4, 120, 87, .35);
+      --header-bg: rgba(255, 255, 255, 0.9);
     }
     html.dark {
       --bg: #0b1120; --panel: #111827; --line: #1f2937; --hover: #172033; --sel: #0f2a24;
@@ -52,6 +53,7 @@
       --amber: #fcd34d; --amber-bg: rgba(120, 53, 15, 0.24); --amber-bar: #f59e0b;
       --card-soft: #0f172a;
       --glow-a: rgba(52, 211, 153, .14); --glow-b: rgba(52, 211, 153, .45);
+      --header-bg: rgba(17, 24, 39, 0.9);
     }
 
     html, body { height: 100%; margin: 0; max-width: 100%; }
@@ -68,13 +70,20 @@
 
     /* 상단 헤더 (scan 밀도) */
     .topbar {
-      flex: none; min-height: 56px; height: auto;
-      display: flex; align-items: center; gap: 10px 12px; padding: 8px 20px;
-      background: var(--panel); border-bottom: 1px solid var(--line);
+      flex: none; min-height: 60px; height: auto;
+      display: flex; align-items: center; gap: 10px 16px; padding: 8px 24px;
+      background: var(--header-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
     }
+    .brand-mark {
+      width: 28px; height: 28px; border-radius: 8px; flex: none;
+      background: linear-gradient(135deg, #059669, #10b981); color: #fff;
+      display: grid; place-items: center; box-shadow: 0 2px 8px rgba(5, 150, 105, 0.28);
+    }
+    .topbar h1 { display: flex; align-items: center; gap: 10px; }
     .topbar h1 {
-      font-size: var(--fs-h2); line-height: var(--lh-head); letter-spacing: -0.02em;
-      font-weight: 800; margin: 0; white-space: nowrap; text-wrap: balance;
+      font-size: var(--fs-read); line-height: var(--lh-scan); letter-spacing: 0;
+      font-weight: 800; margin: 0; white-space: nowrap;
     }
     .topbar .count {
       font-size: var(--fs-scan); line-height: var(--lh-scan); color: var(--muted);
@@ -93,24 +102,28 @@
       background: var(--accent-bg); color: var(--accent); cursor: pointer; white-space: nowrap;
     }
     .hbtn {
-      padding: 7px 14px; font-size: var(--fs-scan); line-height: var(--lh-scan); font-weight: 600;
-      border: 1px solid var(--line); border-radius: 10px;
-      background: var(--bg); color: var(--text); cursor: pointer; white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 34px; padding: 6px 13px; font-size: var(--fs-scan); line-height: var(--lh-scan); font-weight: 600;
+      border: 1px solid var(--line); border-radius: 9px;
+      background: var(--panel); color: var(--text); cursor: pointer; white-space: nowrap;
+      transition: all .15s ease;
     }
-    .hbtn:hover { border-color: var(--accent); color: var(--accent); }
+    .hbtn:hover { border-color: #cbd5e1; background: var(--hover); color: var(--text); }
+    html.dark .hbtn:hover { border-color: #374151; }
     .hbtn.on { background: var(--warn-bg); border-color: var(--warn); color: var(--warn); }
     .hbtn.solid { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-    .hbtn.solid:hover { opacity: .92; color: var(--on-accent); }
+    .hbtn.solid:hover { background: #065f46; border-color: #065f46; color: var(--on-accent); }
+    html.dark .hbtn.solid:hover { background: var(--accent); opacity: .9; }
 
     /* 상단 메인 탭 스위처 (분석리포트 | 대시보드) */
     .main-tabs {
       display: inline-flex; align-items: center; gap: 3px; padding: 3px;
-      background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
-      margin-left: 4px; flex: none;
+      background: var(--hover); border: 1px solid var(--line); border-radius: 10px;
+      margin-left: 12px; flex: none; padding: 4px; gap: 4px;
     }
     .main-tab {
       border: 0; background: transparent; color: var(--muted); cursor: pointer;
-      padding: 5px 13px; border-radius: 7px;
+      padding: 5px 12px; border-radius: 7px;
       font-size: var(--fs-scan); line-height: var(--lh-scan); font-weight: 700;
       display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
       transition: all .15s ease;
@@ -504,7 +517,7 @@
 <body>
 <div class="app">
   <header class="topbar scan" data-density="scan">
-    <h1>SemiAnalysis 분석리포트</h1>
+    <h1><span class="brand-mark" aria-hidden="true"><i data-lucide="cpu" style="width:16px;height:16px;"></i></span>SemiAnalysis 분석리포트</h1>
     <div class="main-tabs" role="tablist" aria-label="메인 화면 전환">
       <button id="tabReaderBtn" class="main-tab on" role="tab" aria-selected="true" type="button" onclick="setMainTab('reader')">분석리포트</button>
       <button id="tabDashboardBtn" class="main-tab" role="tab" aria-selected="false" type="button" onclick="setMainTab('dashboard')">대시보드</button>
@@ -519,7 +532,7 @@
   </header>
 
   <div id="dataError" class="hidden data-error">
-    데이터를 불러오지 못했습니다. <code>assets/data.js?v=20261229_162234>가 있는지 확인하고, 없으면 <code>python build_site.py</code>를 실행하세요.
+    데이터를 불러오지 못했습니다. <code>assets/data.js</code>가 있는지 확인하고, 없으면 <code>python build_site.py</code>를 실행하세요.
   </div>
 
   <div class="body" id="readerView">
@@ -642,10 +655,10 @@
     <i data-lucide="check-circle" class="ic ic-emerald"></i>
     <span id="toastMsg">복사되었습니다.</span>
   </div>
-  <!-- 파이프라인 산출 데이터 (scripts/build_data.py → assets/data.js?v=20261229_162234 window.POSTS) -->
-  <script src="assets/data.js?v=20261229_162234"></script>
+  <!-- 파이프라인 산출 데이터 (scripts/build_data.py → assets/data.js?v=20261229_231158 window.POSTS) -->
+  <script src="assets/data.js?v=20261229_231158"></script>
   <script>
-    /* 데이터: assets/data.js?v=20261229_162234 의 window.POSTS (scripts/build_data.py 가 생성) */
+    /* 데이터: assets/data.js?v=20261229_231158 의 window.POSTS (scripts/build_data.py 가 생성) */
     const POSTS = Array.isArray(window.POSTS) ? window.POSTS : [];
     const USING_LIVE_DATA = POSTS.length > 0;
     const RAW_SOURCE_LINES = POSTS.map(p => p.url);
